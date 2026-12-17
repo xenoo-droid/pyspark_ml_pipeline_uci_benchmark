@@ -19,7 +19,7 @@ Dokumen ini menjadi pegangan bersama untuk Seno, Hafizh, dan Fahmi agar proses e
 
 Setiap notebook model (`01_LR`, `02_RF`, `03_MLP`) wajib mematuhi batas bersama berikut:
 
-1. **Data input wajib sama**: baca `train.parquet`, `test.parquet`, dan `meta.json` dari output `00_shared` (lewat `locate_shared_dir()`). Dilarang memuat CSV mentah lalu membagi data ulang sendiri.
+1. **Data input wajib sama**: baca `train.parquet`, `test.parquet`, dan `meta.json` dari output `00_shared` (lewat `locate_shared_dir()`). Cara paling praktis di Kaggle: setelah `00_shared` selesai dijalankan dengan `Save & Run All` oleh Seno, lampirkan langsung output notebook `00_shared` tersebut lewat menu `Add Input -> Notebooks` (`locate_shared_dir()` otomatis mendeteksinya di `/kaggle/input`). Dilarang memuat CSV mentah lalu membagi data ulang sendiri.
 2. **Test set hanya disentuh sekali di akhir**: `test.parquet` dilarang keras dipakai saat kalibrasi waktu, pemilihan fitur, maupun tuning hyperparameter.
 3. **Fitur pipeline utama tetap 54 kolom asli**: semua model memakai 54 fitur asli (`FEATURE_COLS`). Fitur turunan tidak masuk pipeline utama (hanya boleh dibuat sebagai eksperimen bonus terpisah untuk RF setelah hasil wajib selesai).
 4. **Aturan scaling**:
@@ -63,6 +63,9 @@ Manfaatkan kolom `strat_u` di `train.parquet`:
 
 ## 4. Alur Pemakaian Helper Bersama (`common/`)
 
+> [!WARNING]
+> **File yang diunggah ke Kaggle selalu file `.ipynb` dari folder `notebooks/`, BUKAN file `.py` dari folder `notebooks_src/`.** Folder `notebooks_src/` hanya bahan mentah sebelum dirakit dan belum berisi sel `## 0. Helper bersama`. Saat menjalankan di Kaggle, selalu jalankan dari awal (`Run All` atau `Save & Run All`), jangan melompat langsung ke sel 1.
+
 Fungsi-fungsi di `common/` otomatis disisipkan ke sel `## 0. Helper bersama` di awal notebook hasil build:
 
 1. Setup & muat data: `build_spark(...)`, `env_info(spark)`, `resolve_dirs()`, `locate_shared_dir()`, `load_json(shared_dir / "meta.json")`.
@@ -83,3 +86,11 @@ Setiap anggota menyerahkan:
    - `lr`: `{"coefficients": model.coefficientMatrix.toArray().tolist(), "intercepts": model.interceptVector.toArray().tolist()}`
    - `rf`: `{"feature_importances": model.featureImportances.toArray().tolist()}`
    - `mlp`: `None`
+
+## 6. Troubleshooting Umum di Kaggle
+
+- **`NameError` pada fungsi helper (`resolve_dirs`, `build_spark`, `locate_shared_dir`, dll.)**: penyebabnya hampir pasti salah mengunggah file `.py` dari `notebooks_src/`, atau menjalankan sel 1 langsung sebelum sel `## 0. Helper bersama` dieksekusi. Pastikan mengunggah file `.ipynb` dari folder `notebooks/` dan jalankan lewat `Run All` atau `Save & Run All`.
+- **`FileNotFoundError` untuk `covtype.data` atau folder `shared/`**: dataset input atau output notebook `00_shared` belum dilampirkan lewat `Add Input` di panel kanan Kaggle, atau notebook `00_shared` baru disimpan dengan Quick Save (bukan `Save & Run All`).
+- **Gagal `pip install pyspark`**: opsi `Internet` di panel kanan Kaggle masih `OFF`. Nyalakan dulu (butuh verifikasi nomor telepon di akun Kaggle).
+- **`OutOfMemoryError` atau JVM Spark mati saat melatih RF atau MLP**: kurangi beban konfigurasi (`maxDepth` atau `numTrees` pada RF, atau ukuran layer/subsample) dan coret konfigurasi yang gagal dari grid setelah uji pojok kalibrasi.
+- **Sesi Kaggle terputus saat tuning berlangsung**: fungsi `run_cv_with_budget` sudah mencatat tiap kandidat yang selesai ke log JSONL. Jalankan ulang dengan file log JSONL yang sama untuk melanjutkan sisa kandidat tanpa mengulang dari awal.
