@@ -1,0 +1,222 @@
+{
+  "n_rows": 581012,
+  "partitions_raw": 3,
+  "partitions_after_repartition": 16,
+  "load_parse_cache_seconds": 6.8,
+  "class_counts": {
+    "1": 211840,
+    "2": 283301,
+    "3": 35754,
+    "4": 2747,
+    "5": 9493,
+    "6": 17367,
+    "7": 20510
+  },
+  "class_imbalance_ratio": 103.1,
+  "elevation_above_3000": {
+    "threshold": 3000,
+    "count": 286266,
+    "by_class": {
+      "1": 170537,
+      "2": 95297,
+      "5": 6,
+      "7": 20426
+    }
+  },
+  "class_means": {
+    "1": {
+      "elevation": 3128.6448876510576,
+      "slope": 13.12711008308157
+    },
+    "2": {
+      "elevation": 2920.936060938719,
+      "slope": 13.550499292272177
+    },
+    "3": {
+      "elevation": 2394.509845052302,
+      "slope": 20.7702075292275
+    },
+    "4": {
+      "elevation": 2223.939934473972,
+      "slope": 18.528940662540954
+    },
+    "5": {
+      "elevation": 2787.417570841673,
+      "slope": 16.64131465290214
+    },
+    "6": {
+      "elevation": 2419.1818967006393,
+      "slope": 19.048885817930557
+    },
+    "7": {
+      "elevation": 3361.9286689419796,
+      "slope": 14.255923939541686
+    }
+  },
+  "soil": {
+    "n_types_seen": 40,
+    "top10": [
+      {
+        "soil": 29,
+        "count": 115247
+      },
+      {
+        "soil": 23,
+        "count": 57752
+      },
+      {
+        "soil": 32,
+        "count": 52519
+      },
+      {
+        "soil": 33,
+        "count": 45154
+      },
+      {
+        "soil": 22,
+        "count": 33373
+      },
+      {
+        "soil": 10,
+        "count": 32634
+      },
+      {
+        "soil": 30,
+        "count": 30170
+      },
+      {
+        "soil": 12,
+        "count": 29971
+      },
+      {
+        "soil": 31,
+        "count": 25666
+      },
+      {
+        "soil": 24,
+        "count": 21278
+      }
+    ],
+    "rarest5": [
+      {
+        "soil": 15,
+        "count": 3
+      },
+      {
+        "soil": 7,
+        "count": 105
+      },
+      {
+        "soil": 36,
+        "count": 119
+      },
+      {
+        "soil": 8,
+        "count": 179
+      },
+      {
+        "soil": 37,
+        "count": 298
+      }
+    ]
+  },
+  "numeric_stats": [
+    {
+      "fitur": "Elevation",
+      "min": 1859,
+      "max": 3858,
+      "mean": 2959.37,
+      "std": 279.98
+    },
+    {
+      "fitur": "Aspect",
+      "min": 0,
+      "max": 360,
+      "mean": 155.66,
+      "std": 111.91
+    },
+    {
+      "fitur": "Slope",
+      "min": 0,
+      "max": 66,
+      "mean": 14.1,
+      "std": 7.49
+    },
+    {
+      "fitur": "Horizontal_Distance_To_Hydrology",
+      "min": 0,
+      "max": 1397,
+      "mean": 269.43,
+      "std": 212.55
+    },
+    {
+      "fitur": "Vertical_Distance_To_Hydrology",
+      "min": -173,
+      "max": 601,
+      "mean": 46.42,
+      "std": 58.3
+    },
+    {
+      "fitur": "Horizontal_Distance_To_Roadways",
+      "min": 0,
+      "max": 7117,
+      "mean": 2350.15,
+      "std": 1559.25
+    },
+    {
+      "fitur": "Hillshade_9am",
+      "min": 0,
+      "max": 254,
+      "mean": 212.15,
+      "std": 26.77
+    },
+    {
+      "fitur": "Hillshade_Noon",
+      "min": 0,
+      "max": 254,
+      "mean": 223.32,
+      "std": 19.77
+    },
+    {
+      "fitur": "Hillshade_3pm",
+      "min": 0,
+      "max": 254,
+      "mean": 142.53,
+      "std": 38.27
+    },
+    {
+      "fitur": "Horizontal_Distance_To_Fire_Points",
+      "min": 0,
+      "max": 7173,
+      "mean": 1980.29,
+      "std": 1324.19
+    }
+  ],
+  "unique_counts": {
+    "Elevation": 1978,
+    "Aspect": 361,
+    "Slope": 67,
+    "Horizontal_Distance_To_Hydrology": 551,
+    "Vertical_Distance_To_Hydrology": 700,
+    "Horizontal_Distance_To_Roadways": 5785,
+    "Hillshade_9am": 207,
+    "Hillshade_Noon": 185,
+    "Hillshade_3pm": 255,
+    "Horizontal_Distance_To_Fire_Points": 5827
+  },
+  "n_duplicate_rows": 0,
+  "validation": {
+    "wilderness_active_counts": {
+      "1": 581012
+    },
+    "soil_active_counts": {
+      "1": 581012
+    },
+    "bad_aspect": 0,
+    "bad_hillshade": 0,
+    "bad_slope": 0,
+    "bad_label": 0,
+    "negative_vertical_distance": 55143
+  },
+  "total_nulls": 0
+}

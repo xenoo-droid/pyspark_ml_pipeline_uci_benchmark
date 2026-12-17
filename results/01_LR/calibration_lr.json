@@ -1,0 +1,185 @@
+{
+  "schema_version": 1,
+  "model": "lr",
+  "owner": "Haryo Seno Raihan Maulana Luqman",
+  "env": {
+    "python": "3.13.18",
+    "java": "openjdk version \"21.0.12.1\" 2026-08-18",
+    "cores": 4,
+    "ram_gb": 30.0,
+    "platform": "kaggle",
+    "spark_version": "4.0.4",
+    "driver_memory": "18g",
+    "default_parallelism": 4,
+    "shuffle_partitions": "8"
+  },
+  "size_runs": [
+    {
+      "n_train": 23244,
+      "n_val": 92961,
+      "params": {
+        "regParam": 0.01,
+        "elasticNetParam": 0.0,
+        "maxIter": 100
+      },
+      "fit_seconds": 6.289,
+      "eval_seconds": null,
+      "total_iterations": 86,
+      "hit_max_iter": false,
+      "objective_final": 0.7224327102125545,
+      "train_macro_f1": 0.452396,
+      "val_macro_f1": 0.440308,
+      "val_accuracy": 0.710922,
+      "val_weighted_f1": 0.694222,
+      "val_balanced_accuracy": 0.433695,
+      "frac": 0.05
+    },
+    {
+      "n_train": 92965,
+      "n_val": 92961,
+      "params": {
+        "regParam": 0.01,
+        "elasticNetParam": 0.0,
+        "maxIter": 100
+      },
+      "fit_seconds": 7.061,
+      "eval_seconds": 1.052,
+      "total_iterations": 85,
+      "hit_max_iter": false,
+      "objective_final": 0.7207022390284347,
+      "train_macro_f1": 0.433808,
+      "val_macro_f1": 0.43736,
+      "val_accuracy": 0.713202,
+      "val_weighted_f1": 0.696777,
+      "val_balanced_accuracy": 0.430713,
+      "frac": 0.2
+    },
+    {
+      "n_train": 232409,
+      "n_val": 92961,
+      "params": {
+        "regParam": 0.01,
+        "elasticNetParam": 0.0,
+        "maxIter": 100
+      },
+      "fit_seconds": 11.19,
+      "eval_seconds": null,
+      "total_iterations": 84,
+      "hit_max_iter": false,
+      "objective_final": 0.7212248769617552,
+      "train_macro_f1": 0.436807,
+      "val_macro_f1": 0.44169,
+      "val_accuracy": 0.713611,
+      "val_weighted_f1": 0.697,
+      "val_balanced_accuracy": 0.434034,
+      "frac": 0.5
+    },
+    {
+      "n_train": 371854,
+      "n_val": 92961,
+      "params": {
+        "regParam": 0.01,
+        "elasticNetParam": 0.0,
+        "maxIter": 100
+      },
+      "fit_seconds": 14.492,
+      "eval_seconds": null,
+      "total_iterations": 85,
+      "hit_max_iter": false,
+      "objective_final": 0.7210070525702394,
+      "train_macro_f1": 0.437074,
+      "val_macro_f1": 0.436955,
+      "val_accuracy": 0.713622,
+      "val_weighted_f1": 0.696972,
+      "val_balanced_accuracy": 0.430944,
+      "frac": 0.8
+    }
+  ],
+  "corner_runs": [
+    {
+      "n_train": 92965,
+      "n_val": 92961,
+      "params": {
+        "regParam": 0.01,
+        "elasticNetParam": 0.0,
+        "maxIter": 100
+      },
+      "fit_seconds": 6.742,
+      "eval_seconds": null,
+      "total_iterations": 85,
+      "hit_max_iter": false,
+      "objective_final": 0.7207022390283492,
+      "train_macro_f1": 0.433808,
+      "val_macro_f1": 0.43736,
+      "val_accuracy": 0.713202,
+      "val_weighted_f1": 0.696777,
+      "val_balanced_accuracy": 0.430713,
+      "name": "l2_0.01_iter100",
+      "frac": 0.2
+    },
+    {
+      "n_train": 92965,
+      "n_val": 92961,
+      "params": {
+        "regParam": 0.01,
+        "elasticNetParam": 1.0,
+        "maxIter": 100
+      },
+      "fit_seconds": 6.768,
+      "eval_seconds": null,
+      "total_iterations": 73,
+      "hit_max_iter": false,
+      "objective_final": 0.837212708249877,
+      "train_macro_f1": 0.352605,
+      "val_macro_f1": 0.350305,
+      "val_accuracy": 0.710405,
+      "val_weighted_f1": 0.684371,
+      "val_balanced_accuracy": 0.361118,
+      "name": "l1_0.01_iter100",
+      "frac": 0.2
+    },
+    {
+      "n_train": 92965,
+      "n_val": 92961,
+      "params": {
+        "regParam": 0.0,
+        "elasticNetParam": 0.0,
+        "maxIter": 100
+      },
+      "fit_seconds": 6.611,
+      "eval_seconds": null,
+      "total_iterations": 100,
+      "hit_max_iter": true,
+      "objective_final": 0.6281340711695174,
+      "train_macro_f1": 0.537459,
+      "val_macro_f1": 0.525936,
+      "val_accuracy": 0.723766,
+      "val_weighted_f1": 0.713939,
+      "val_balanced_accuracy": 0.506449,
+      "name": "unreg_0.0_iter100",
+      "frac": 0.2
+    },
+    {
+      "n_train": 92965,
+      "n_val": 92961,
+      "params": {
+        "regParam": 0.0,
+        "elasticNetParam": 0.0,
+        "maxIter": 300
+      },
+      "fit_seconds": 17.13,
+      "eval_seconds": null,
+      "total_iterations": 300,
+      "hit_max_iter": true,
+      "objective_final": 0.6269075704466697,
+      "train_macro_f1": 0.545105,
+      "val_macro_f1": 0.53388,
+      "val_accuracy": 0.72397,
+      "val_weighted_f1": 0.714714,
+      "val_balanced_accuracy": 0.513703,
+      "name": "unreg_0.0_iter300",
+      "frac": 0.2
+    }
+  ],
+  "timestamp": "2026-12-17T05:41:45.521746+00:00"
+}

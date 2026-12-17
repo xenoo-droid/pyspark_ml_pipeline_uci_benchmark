@@ -88,9 +88,9 @@ Fungsi bersama ditulis sekali di `common/`, lalu disisipkan otomatis sebagai sel
 ## 10. Skema hasil
 
 - Evaluator macro F1 custom (`MacroF1Evaluator`) mengagregasi pasangan `(label, prediction)` di Spark menjadi tabel paling banyak 49 baris (7x7) sebelum menghitung macro F1 di Python dengan penanganan aman untuk kelas tanpa prediksi.
-- Tiap notebook model menulis dua jenis skema JSON ringkas:
-  - `results/calibration_<model>.json`: info lingkungan, hasil uji ukuran data, dan hasil uji pojok.
-  - `results/<model>_<kondisi>.json`: versi skema, identitas model dan pemilik, ringkasan tuning dan semua kandidat, durasi fit final, metode imbalance, confusion matrix train dan test 7x7, ringkasan metrik dari fungsi bersama, serta data interpretasi koefisien LR atau feature importance RF.
+- Tiap notebook model menulis dua jenis skema JSON ringkas ke `/kaggle/working/results/` saat dijalankan di Kaggle, lalu disimpan di repo secara bercabang per tahap/model (`results/00_shared/`, `results/01_LR/`, `results/02_RF/`, `results/03_MLP/`, `results/04_comparison/` beserta subfolder `figures/` masing-masing):
+  - `results/<tahap>/calibration_<model>.json`: info lingkungan, hasil uji ukuran data, dan hasil uji pojok.
+  - `results/<tahap>/<model>_<kondisi>.json`: versi skema, identitas model dan pemilik, ringkasan tuning dan semua kandidat, durasi fit final, metode imbalance, confusion matrix train dan test 7x7, ringkasan metrik dari fungsi bersama, serta data interpretasi koefisien LR atau feature importance RF.
 - `04_comparison` menghitung ulang seluruh metrik dari confusion matrix dan berhenti jika ada selisih dengan ringkasan tersimpan.
 
 ## 11. Isi analisis laporan
@@ -110,5 +110,5 @@ Tabel perbandingan tiga model, F1 per kelas, confusion matrix, hyperparameter te
 
 ## 13. Masih terbuka
 
-- Grid hyperparameter final LR, RF, dan MLP (menunggu angka hasil kalibrasi waktu di Kaggle dan diskusi tim).
+- Grid hyperparameter final LR sudah dikunci berdasarkan hasil kalibrasi Kaggle: 100% data train, 3-fold CV stratified, `maxIter=300`, 13 kandidat (`regParam=0.0` plus `{0.00001, 0.0001, 0.001, 0.01}` x `{0.0, 0.5, 1.0}`). Grid final RF dan MLP masih menunggu angka kalibrasi masing-masing di Kaggle.
 - Penyusunan laporan `.docx`, slide presentasi 8 menit, dan `README.md` final setelah hasil ketiga model terkumpul (NIM anggota hanya dimasukkan ke file laporan lokal, tidak ke repo publik).

@@ -76,12 +76,20 @@ Fungsi-fungsi di `common/` otomatis disisipkan ke sel `## 0. Helper bersama` di 
 
 ## 5. Daftar Keluaran yang Dikumpulkan Tiap Anggota
 
+Saat dijalankan di Kaggle, kode notebook tetap menulis hasil ke `/kaggle/working/results/` agar tidak perlu mengubah helper bersama. Saat dimasukkan ke repo GitHub, hasil dirapikan ke cabang folder masing-masing supaya tidak tercampur:
+
+- `results/00_shared/` (termasuk `figures/`): `eda_rdd.json`, `shared_meta.json`, grafik distribusi kelas & elevation
+- `results/01_LR/` (termasuk `figures/`): `calibration_lr.json`, `lr_baseline.json`, `lr_imbalance.json`, `lr_cv_log.jsonl`, grafik LR
+- `results/02_RF/` (termasuk `figures/`): `calibration_rf.json`, `rf_baseline.json`, `rf_imbalance.json`, `rf_cv_log.jsonl`, grafik RF
+- `results/03_MLP/` (termasuk `figures/`): `calibration_mlp.json`, `mlp_baseline.json`, `mlp_imbalance.json`, `mlp_cv_log.jsonl`, grafik MLP
+- `results/04_comparison/` (termasuk `figures/`): tabel dan grafik perbandingan gabungan
+
 Setiap anggota menyerahkan:
-1. Notebook masing-masing (sumber di `notebooks_src/` atau `.ipynb` final) yang sudah dijalankan di Kaggle beserta outputnya.
-2. Tiga file JSON di `results/`:
-   - `results/calibration_<model>.json`
-   - `results/<model>_baseline.json`
-   - `results/<model>_imbalance.json`
+1. Notebook masing-masing (sumber di `notebooks_src/` dan `.ipynb` final beserta output Kaggle di `notebooks/`).
+2. Tiga file JSON wajib (plus log CV JSONL dan folder `figures/`) ke cabang folder masing-masing:
+   - `results/<tahap_model>/calibration_<model>.json`
+   - `results/<tahap_model>/<model>_baseline.json`
+   - `results/<tahap_model>/<model>_imbalance.json`
 3. Isi field `interpret` sesuai model:
    - `lr`: `{"coefficients": model.coefficientMatrix.toArray().tolist(), "intercepts": model.interceptVector.toArray().tolist()}`
    - `rf`: `{"feature_importances": model.featureImportances.toArray().tolist()}`
