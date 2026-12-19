@@ -1,0 +1,596 @@
+{
+  "schema_version": 1,
+  "model": "rf",
+  "condition": "imbalance",
+  "owner": "Muhammad Hafizh Basita Sutanto",
+  "data": {
+    "dataset": "UCI Covertype (id 31)",
+    "seed": 42,
+    "n_train": 464815,
+    "n_test": 116197,
+    "split_method": "stratified 80/20 via sampleBy(label, seed=42) dan left_anti join pada row_id"
+  },
+  "features": {
+    "n_features": 54,
+    "numeric_cols": [
+      "Elevation",
+      "Aspect",
+      "Slope",
+      "Horizontal_Distance_To_Hydrology",
+      "Vertical_Distance_To_Hydrology",
+      "Horizontal_Distance_To_Roadways",
+      "Hillshade_9am",
+      "Hillshade_Noon",
+      "Hillshade_3pm",
+      "Horizontal_Distance_To_Fire_Points"
+    ],
+    "binary_cols": [
+      "Wilderness_Area1",
+      "Wilderness_Area2",
+      "Wilderness_Area3",
+      "Wilderness_Area4",
+      "Soil_Type1",
+      "Soil_Type2",
+      "Soil_Type3",
+      "Soil_Type4",
+      "Soil_Type5",
+      "Soil_Type6",
+      "Soil_Type7",
+      "Soil_Type8",
+      "Soil_Type9",
+      "Soil_Type10",
+      "Soil_Type11",
+      "Soil_Type12",
+      "Soil_Type13",
+      "Soil_Type14",
+      "Soil_Type15",
+      "Soil_Type16",
+      "Soil_Type17",
+      "Soil_Type18",
+      "Soil_Type19",
+      "Soil_Type20",
+      "Soil_Type21",
+      "Soil_Type22",
+      "Soil_Type23",
+      "Soil_Type24",
+      "Soil_Type25",
+      "Soil_Type26",
+      "Soil_Type27",
+      "Soil_Type28",
+      "Soil_Type29",
+      "Soil_Type30",
+      "Soil_Type31",
+      "Soil_Type32",
+      "Soil_Type33",
+      "Soil_Type34",
+      "Soil_Type35",
+      "Soil_Type36",
+      "Soil_Type37",
+      "Soil_Type38",
+      "Soil_Type39",
+      "Soil_Type40"
+    ],
+    "scaling": "tanpa scaling (54 fitur asli mentah untuk Random Forest)"
+  },
+  "tuning": {
+    "metric": "macro_f1",
+    "k": 3,
+    "subsample_frac": 0.2,
+    "fold_col": "fold",
+    "n_candidates": 12,
+    "n_completed": 4,
+    "stopped_early": true,
+    "best_params": {
+      "numTrees": 100,
+      "maxDepth": 20,
+      "maxBins": 64,
+      "featureSubsetStrategy": "onethird"
+    },
+    "best_cv_score": 0.8044626583570486,
+    "candidates": [
+      {
+        "params": {
+          "numTrees": 50,
+          "maxDepth": 20,
+          "maxBins": 64,
+          "featureSubsetStrategy": "onethird"
+        },
+        "cv_score": 0.7990163521084522,
+        "cv_std": null,
+        "fit_seconds": 562.115
+      },
+      {
+        "params": {
+          "numTrees": 50,
+          "maxDepth": 20,
+          "maxBins": 32,
+          "featureSubsetStrategy": "onethird"
+        },
+        "cv_score": 0.8005484588717021,
+        "cv_std": null,
+        "fit_seconds": 532.227
+      },
+      {
+        "params": {
+          "numTrees": 50,
+          "maxDepth": 15,
+          "maxBins": 64,
+          "featureSubsetStrategy": "onethird"
+        },
+        "cv_score": 0.7428655359943312,
+        "cv_std": null,
+        "fit_seconds": 259.374
+      },
+      {
+        "params": {
+          "numTrees": 100,
+          "maxDepth": 20,
+          "maxBins": 64,
+          "featureSubsetStrategy": "onethird"
+        },
+        "cv_score": 0.8044626583570486,
+        "cv_std": null,
+        "fit_seconds": 1172.061
+      }
+    ],
+    "total_wall_seconds": 2525.78,
+    "reused_from_baseline": true
+  },
+  "final_fit": {
+    "params": {
+      "numTrees": 100,
+      "maxDepth": 20,
+      "maxBins": 64,
+      "featureSubsetStrategy": "onethird"
+    },
+    "impurity": "gini",
+    "seed": 42,
+    "fit_seconds": 957.475,
+    "imbalance_method": {
+      "method": "inverse_frequency_class_weight",
+      "weight_col": "class_weight",
+      "weights": {
+        "0": 0.392142,
+        "1": 0.292762,
+        "2": 2.326227,
+        "3": 30.114351,
+        "4": 8.781029,
+        "5": 4.77782,
+        "6": 4.034152
+      },
+      "tuning_reused_from": "baseline"
+    }
+  },
+  "confusion": {
+    "train": [
+      [
+        160147,
+        6934,
+        11,
+        0,
+        1372,
+        61,
+        807
+      ],
+      [
+        8269,
+        210559,
+        462,
+        1,
+        6356,
+        1062,
+        104
+      ],
+      [
+        0,
+        6,
+        27981,
+        61,
+        81,
+        416,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        2205,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        1,
+        5,
+        0,
+        7547,
+        9,
+        0
+      ],
+      [
+        0,
+        4,
+        30,
+        24,
+        25,
+        13815,
+        0
+      ],
+      [
+        18,
+        0,
+        0,
+        0,
+        3,
+        0,
+        16439
+      ]
+    ],
+    "test": [
+      [
+        38858,
+        2922,
+        7,
+        0,
+        372,
+        28,
+        321
+      ],
+      [
+        2945,
+        51226,
+        268,
+        3,
+        1676,
+        332,
+        38
+      ],
+      [
+        0,
+        37,
+        6820,
+        54,
+        23,
+        275,
+        0
+      ],
+      [
+        0,
+        0,
+        34,
+        497,
+        0,
+        11,
+        0
+      ],
+      [
+        2,
+        84,
+        21,
+        0,
+        1814,
+        10,
+        0
+      ],
+      [
+        0,
+        47,
+        171,
+        17,
+        14,
+        3220,
+        0
+      ],
+      [
+        68,
+        8,
+        0,
+        0,
+        0,
+        0,
+        3974
+      ]
+    ]
+  },
+  "metrics": {
+    "train": {
+      "total": 464815,
+      "accuracy": 0.9438012972903198,
+      "macro_f1": 0.9189478556950369,
+      "weighted_f1": 0.9462226172984542,
+      "balanced_accuracy": 0.9778721581104592,
+      "per_class": [
+        {
+          "class_id": 0,
+          "class_name": "Spruce/Fir",
+          "support": 169332,
+          "tp": 160147,
+          "fp": 8287,
+          "fn": 9185,
+          "precision": 0.9507997197715425,
+          "recall": 0.9457574469090307,
+          "f1": 0.9482718805326764
+        },
+        {
+          "class_id": 1,
+          "class_name": "Lodgepole Pine",
+          "support": 226813,
+          "tp": 210559,
+          "fp": 6945,
+          "fn": 16254,
+          "precision": 0.9680695527438575,
+          "recall": 0.9283374409756054,
+          "f1": 0.947787278001967
+        },
+        {
+          "class_id": 2,
+          "class_name": "Ponderosa Pine",
+          "support": 28545,
+          "tp": 27981,
+          "fp": 508,
+          "fn": 564,
+          "precision": 0.9821685562848819,
+          "recall": 0.9802417235943247,
+          "f1": 0.9812041939895499
+        },
+        {
+          "class_id": 3,
+          "class_name": "Cottonwood/Willow",
+          "support": 2205,
+          "tp": 2205,
+          "fp": 86,
+          "fn": 0,
+          "precision": 0.9624618070711479,
+          "recall": 1.0,
+          "f1": 0.9808718861209964
+        },
+        {
+          "class_id": 4,
+          "class_name": "Aspen",
+          "support": 7562,
+          "tp": 7547,
+          "fp": 7837,
+          "fn": 15,
+          "precision": 0.4905746229849194,
+          "recall": 0.9980163977783655,
+          "f1": 0.6578052819663558
+        },
+        {
+          "class_id": 5,
+          "class_name": "Douglas-fir",
+          "support": 13898,
+          "tp": 13815,
+          "fp": 1548,
+          "fn": 83,
+          "precision": 0.8992384299941417,
+          "recall": 0.994027917685998,
+          "f1": 0.9442602781859812
+        },
+        {
+          "class_id": 6,
+          "class_name": "Krummholz",
+          "support": 16460,
+          "tp": 16439,
+          "fp": 911,
+          "fn": 21,
+          "precision": 0.947492795389049,
+          "recall": 0.9987241798298906,
+          "f1": 0.9724341910677314
+        }
+      ]
+    },
+    "test": {
+      "total": 116197,
+      "accuracy": 0.9157637460519634,
+      "macro_f1": 0.8749419666422139,
+      "weighted_f1": 0.9183657700720244,
+      "balanced_accuracy": 0.9332658163106325,
+      "per_class": [
+        {
+          "class_id": 0,
+          "class_name": "Spruce/Fir",
+          "support": 42508,
+          "tp": 38858,
+          "fp": 3015,
+          "fn": 3650,
+          "precision": 0.9279965610297806,
+          "recall": 0.9141338101063329,
+          "f1": 0.9210130242590157
+        },
+        {
+          "class_id": 1,
+          "class_name": "Lodgepole Pine",
+          "support": 56488,
+          "tp": 51226,
+          "fp": 3098,
+          "fn": 5262,
+          "precision": 0.94297179883661,
+          "recall": 0.9068474720294576,
+          "f1": 0.9245569071941667
+        },
+        {
+          "class_id": 2,
+          "class_name": "Ponderosa Pine",
+          "support": 7209,
+          "tp": 6820,
+          "fp": 501,
+          "fn": 389,
+          "precision": 0.9315667258571233,
+          "recall": 0.946039672631433,
+          "f1": 0.9387474191328287
+        },
+        {
+          "class_id": 3,
+          "class_name": "Cottonwood/Willow",
+          "support": 542,
+          "tp": 497,
+          "fp": 74,
+          "fn": 45,
+          "precision": 0.8704028021015762,
+          "recall": 0.9169741697416974,
+          "f1": 0.8930817610062894
+        },
+        {
+          "class_id": 4,
+          "class_name": "Aspen",
+          "support": 1931,
+          "tp": 1814,
+          "fp": 2085,
+          "fn": 117,
+          "precision": 0.46524749935880994,
+          "recall": 0.9394096323148627,
+          "f1": 0.6222984562607203
+        },
+        {
+          "class_id": 5,
+          "class_name": "Douglas-fir",
+          "support": 3469,
+          "tp": 3220,
+          "fp": 656,
+          "fn": 249,
+          "precision": 0.8307533539731682,
+          "recall": 0.928221389449409,
+          "f1": 0.8767869298842751
+        },
+        {
+          "class_id": 6,
+          "class_name": "Krummholz",
+          "support": 4050,
+          "tp": 3974,
+          "fp": 359,
+          "fn": 76,
+          "precision": 0.9171474728825294,
+          "recall": 0.9812345679012345,
+          "f1": 0.9481092687582011
+        }
+      ]
+    }
+  },
+  "interpret": {
+    "feature_names": [
+      "Elevation",
+      "Aspect",
+      "Slope",
+      "Horizontal_Distance_To_Hydrology",
+      "Vertical_Distance_To_Hydrology",
+      "Horizontal_Distance_To_Roadways",
+      "Hillshade_9am",
+      "Hillshade_Noon",
+      "Hillshade_3pm",
+      "Horizontal_Distance_To_Fire_Points",
+      "Wilderness_Area1",
+      "Wilderness_Area2",
+      "Wilderness_Area3",
+      "Wilderness_Area4",
+      "Soil_Type1",
+      "Soil_Type2",
+      "Soil_Type3",
+      "Soil_Type4",
+      "Soil_Type5",
+      "Soil_Type6",
+      "Soil_Type7",
+      "Soil_Type8",
+      "Soil_Type9",
+      "Soil_Type10",
+      "Soil_Type11",
+      "Soil_Type12",
+      "Soil_Type13",
+      "Soil_Type14",
+      "Soil_Type15",
+      "Soil_Type16",
+      "Soil_Type17",
+      "Soil_Type18",
+      "Soil_Type19",
+      "Soil_Type20",
+      "Soil_Type21",
+      "Soil_Type22",
+      "Soil_Type23",
+      "Soil_Type24",
+      "Soil_Type25",
+      "Soil_Type26",
+      "Soil_Type27",
+      "Soil_Type28",
+      "Soil_Type29",
+      "Soil_Type30",
+      "Soil_Type31",
+      "Soil_Type32",
+      "Soil_Type33",
+      "Soil_Type34",
+      "Soil_Type35",
+      "Soil_Type36",
+      "Soil_Type37",
+      "Soil_Type38",
+      "Soil_Type39",
+      "Soil_Type40"
+    ],
+    "feature_importances": [
+      0.30627969176358305,
+      0.03030835166863049,
+      0.020966938778018907,
+      0.06362787849213687,
+      0.042938078037866194,
+      0.10013694364147402,
+      0.04155506725819245,
+      0.028968476864555438,
+      0.02401361622991773,
+      0.08117569378357002,
+      0.017361728592976532,
+      0.0023778387749520363,
+      0.015511096848079909,
+      0.05439718399739003,
+      0.0016066130467180223,
+      0.00821492439747041,
+      0.019885773328236038,
+      0.014920232245890102,
+      0.001515582519999573,
+      0.0029594403988860317,
+      9.73368766678195e-07,
+      5.844908935619769e-06,
+      6.814520172521656e-05,
+      0.024692306172216967,
+      0.00275496944890425,
+      0.004643307630165817,
+      0.003938529235421658,
+      0.00045565446558642434,
+      0.0,
+      0.0006048394164657615,
+      0.004192553239248205,
+      0.000431435270776643,
+      0.0003231173273443457,
+      0.0011200722577156144,
+      9.076560964393848e-05,
+      0.004651369796105954,
+      0.003790040148755542,
+      0.001995665839187597,
+      2.47482981435185e-05,
+      0.0002663613944726833,
+      9.628871627248151e-05,
+      0.00016573672382570834,
+      0.003375583082684812,
+      0.006441322949206415,
+      0.0025250009192720677,
+      0.004050162243917078,
+      0.0029068092447360546,
+      0.0003596870957309197,
+      0.002191796308793625,
+      3.747829158184134e-05,
+      0.00031817112833249547,
+      0.019047345438970083,
+      0.01768086701758892,
+      0.008031901140961386
+    ]
+  },
+  "env": {
+    "python": "3.13.18",
+    "java": "openjdk version \"21.0.12.1\" 2026-08-18",
+    "cores": 4,
+    "ram_gb": 30.0,
+    "platform": "kaggle",
+    "spark_version": "4.0.4",
+    "driver_memory": "18g",
+    "default_parallelism": 4,
+    "shuffle_partitions": "8"
+  },
+  "timestamp": "2026-12-19T11:51:50.087284+00:00"
+}
