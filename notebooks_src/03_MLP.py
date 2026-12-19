@@ -384,6 +384,7 @@ print(corner_table.to_string(index=False))
 # %% [markdown]
 # ## 7. Simpan calibration_mlp.json, grafik kurva kalibrasi, dan estimasi kapasitas grid
 # Menyimpan hasil kalibrasi terstruktur ke `results/calibration_mlp.json`, memverifikasi pembacaan ulang JSON, menggambar grafik waktu fit serta kurva belajar macro F1 terhadap jumlah baris latih, memperkirakan biaya tiap kandidat grid terhadap anggaran 60 menit, lalu melepas `cal_val` dari cache.
+# Estimasi biaya grid memakai rumus panduan tim (`k x waktu fit kalibrasi`) dan hanya berlaku sebagai batas bawah. `CrossValidator` dengan `foldCol` menambah overhead karena fold disaring lewat Python UDF di PySpark. Perbandingan estimasi ini dengan waktu nyata di `mlp_cv_log.jsonl` dapat dibahas di laporan.
 
 # %%
 cal_result = build_calibration_result(
@@ -429,10 +430,18 @@ t_small = corner_ok["small_h64"]["fit_seconds"] if "small_h64" in corner_ok else
 t_big = corner_ok["big_h128_h64"]["fit_seconds"] if "big_h128_h64" in corner_ok else None
 if t_small and t_small > 0:
     est_k = int(BUDGET_SECONDS // (CV_K * t_small))
-    print(f"estimasi biaya 1 kandidat CV kecil ({CV_K}-fold): ~{CV_K * t_small:.1f}s | kapasitas maks: ~{est_k} kandidat kecil")
+    print(
+        f"batas bawah biaya 1 kandidat CV kecil ({CV_K}-fold): ~{CV_K * t_small:.1f}s "
+        f"| kapasitas maks paling optimis: ~{est_k} kandidat kecil"
+    )
 if t_small and t_big:
     est_grid = CV_K * (t_small + 2 * t_small + t_big / 2 + t_big)
-    print(f"estimasi kasar total 4 kandidat grid: ~{est_grid:.0f}s dari anggaran {BUDGET_SECONDS}s")
+    print(f"batas bawah total 4 kandidat grid: ~{est_grid:.0f}s dari anggaran {BUDGET_SECONDS}s")
+print(
+    "catatan: angka di atas hanya batas bawah. CrossValidator dengan foldCol menyaring fold lewat Python UDF, "
+    "sehingga waktu CV sebenarnya bisa beberapa kali lebih lama (uji lokal Windows: ~8,7x). "
+    "Pagar waktu run_cv_with_budget tetap menghentikan tuning dengan aman, dan waktu nyata tiap kandidat tercatat di mlp_cv_log.jsonl."
+)
 
 cal_val.unpersist()
 
