@@ -4,7 +4,7 @@
 # Pemilik model: Fahmi Dzulqarnaini.
 # Notebook ini menjalankan seluruh eksperimen model Multilayer Perceptron (`MultilayerPerceptronClassifier`) sebagai pembanding terhadap model pohon:
 # 1. Fase 1: kalibrasi waktu, kurva ukuran data, dan uji pojok arsitektur kecil vs besar tanpa menyentuh `test.parquet`.
-# 2. Fase 2: tuning 3-fold CV terstratifikasi pada subsample 20% `train.parquet` dalam batas anggaran 60 menit (log JSONL resumable).
+# 2. Fase 2: tuning 3-fold CV terstratifikasi pada subsample 10% `train.parquet` dalam batas anggaran 60 menit (log JSONL resumable).
 # 3. Fit final pada 100% data train untuk kondisi `baseline` dan kondisi `imbalance` (resampling sebagian pada train, tanpa tuning ulang).
 # 4. Evaluasi final satu kali pada `test.parquet`, validasi serta simpan file JSON hasil, lalu buat grafik perbandingan dan kurva loss.
 #
@@ -70,7 +70,7 @@ if QUICK:
     FINAL_TRAIN_FRAC = 0.10
 else:
     BUDGET_SECONDS = 3600
-    CV_FRAC = 0.20
+    CV_FRAC = 0.10
     SIZE_FRACS = [0.05, 0.20, 0.50, 0.80]
     CORNER_FRAC = 0.20
     ITER_WARM = 10
@@ -79,8 +79,8 @@ else:
     FINAL_TRAIN_FRAC = 1.0
 
 RESAMPLE_CFG = {
-    "cap_ratio": 0.5,
-    "floor_ratio": 0.05,
+    "cap_ratio": 1.0,
+    "floor_ratio": 0.10,
     "max_oversample_factor": 5.0,
     "seed": SEED,
 }
@@ -384,6 +384,7 @@ print(corner_table.to_string(index=False))
 # %% [markdown]
 # ## 7. Simpan calibration_mlp.json, grafik kurva kalibrasi, dan estimasi kapasitas grid
 # Menyimpan hasil kalibrasi terstruktur ke `results/calibration_mlp.json`, memverifikasi pembacaan ulang JSON, menggambar grafik waktu fit serta kurva belajar macro F1 terhadap jumlah baris latih, memperkirakan biaya tiap kandidat grid terhadap anggaran 60 menit, lalu melepas `cal_val` dari cache.
+# Estimasi biaya grid memakai rumus panduan tim (`k x waktu fit kalibrasi di 20% data`) dan hanya bersifat kasar. Di satu sisi, CV memakai subsample `CV_FRAC` (10%) sehingga data latih per fold lebih kecil dari 20%. Di sisi lain, `CrossValidator` dengan `foldCol` menambah overhead karena fold disaring lewat Python UDF di PySpark. Perbandingan estimasi ini dengan waktu nyata di `mlp_cv_log.jsonl` dapat dibahas di laporan.
 
 # %%
 cal_result = build_calibration_result(
@@ -429,16 +430,30 @@ t_small = corner_ok["small_h64"]["fit_seconds"] if "small_h64" in corner_ok else
 t_big = corner_ok["big_h128_h64"]["fit_seconds"] if "big_h128_h64" in corner_ok else None
 if t_small and t_small > 0:
     est_k = int(BUDGET_SECONDS // (CV_K * t_small))
-    print(f"estimasi biaya 1 kandidat CV kecil ({CV_K}-fold): ~{CV_K * t_small:.1f}s | kapasitas maks: ~{est_k} kandidat kecil")
+    print(
+        f"estimasi rumus panduan 1 kandidat CV kecil ({CV_K}-fold, fit di {CORNER_FRAC:.0%}): ~{CV_K * t_small:.1f}s "
+        f"| kapasitas kasar: ~{est_k} kandidat kecil"
+    )
 if t_small and t_big:
     est_grid = CV_K * (t_small + 2 * t_small + t_big / 2 + t_big)
-    print(f"estimasi kasar total 4 kandidat grid: ~{est_grid:.0f}s dari anggaran {BUDGET_SECONDS}s")
+    print(f"estimasi rumus panduan total 4 kandidat grid (fit di {CORNER_FRAC:.0%}): ~{est_grid:.0f}s dari anggaran {BUDGET_SECONDS}s")
+print(
+    f"catatan: angka di atas kasar. CV memakai subsample {CV_FRAC:.0%} (lebih kecil dari titik kalibrasi), tetapi CrossValidator dengan foldCol "
+    "menyaring fold lewat Python UDF sehingga ada overhead tambahan (uji lokal Windows: ~8,7x). "
+    "Pagar waktu run_cv_with_budget tetap menghentikan tuning dengan aman, dan waktu nyata tiap kandidat tercatat di mlp_cv_log.jsonl."
+)
 
 cal_val.unpersist()
 
 # %% [markdown]
 # ## 8. Fase 2 Siapkan 3-fold CV pada subsample stratified dan daftar kandidat
-# Tuning MLP memakai subsample stratified 20% (`CV_FRAC=0.20`) dengan 3 fold stratified (`CV_K=3`). Draf grid mengikuti panduan tim: `layers` {[54, 64, 7], [54, 128, 64, 7]} x `maxIter` {100, 200} dengan `blockSize=128`. Kandidat diurutkan dari yang termurah agar pagar waktu 60 menit tetap menghasilkan kandidat selesai. Grid ini masih draf dan disesuaikan setelah angka kalibrasi Kaggle tersedia.
+# Tuning MLP memakai subsample stratified 10% (`CV_FRAC=0.10`) dengan 3 fold stratified (`CV_K=3`). Grid mengikuti panduan tim: `layers` {[54, 64, 7], [54, 128, 64, 7]} x `maxIter` {100, 200} dengan `blockSize=128`.
+#
+# Ukuran subsample dan urutan kandidat ditetapkan dari kalibrasi Kaggle CPU (run kalibrasi terpisah sebelum run ini, 4 core):
+# - Arsitektur kecil `[54, 64, 7]` (maxIter 100) mentok di macro F1 validasi sekitar 0,61 sejak 20% data (5%: 0,586, 20%: 0,605, 50%: 0,612, 80%: 0,609), dengan skor train hampir sama dengan validasi. Model ini dibatasi kapasitasnya (underfitting), bukan oleh jumlah data, sehingga subsample 10% cukup untuk membandingkan kandidat.
+# - Arsitektur besar `[54, 128, 64, 7]` (maxIter 200) lebih baik (0,638) tetapi butuh 667 detik per fit di 20% data. Dengan subsample 20%, batas bawah biaya 4 kandidat (sekitar 4000 detik, belum termasuk overhead `foldCol`) sudah melebihi anggaran 3600 detik.
+# - Kandidat diurutkan dari yang paling menjanjikan ke yang paling lemah, sehingga bila pagar waktu memotong tuning, yang terlewat adalah kandidat terlemah.
+# - Kedua arsitektur belum konvergen pada batas `maxIter` saat kalibrasi. `maxIter=300` tidak diuji karena keterbatasan anggaran waktu, dan hal ini dicatat sebagai keterbatasan.
 
 # %%
 train_cv = subsample_with_folds(train, CV_FRAC, CV_K).cache()
@@ -456,13 +471,13 @@ print(f"distribusi kelas pada {CV_K} fold CV (subsample {CV_FRAC:.0%}, total {n_
 print(fold_dist.to_string())
 
 CANDIDATES = [
-    {"layers": LAYERS_SMALL, "maxIter": ITER_MID},
-    {"layers": LAYERS_SMALL, "maxIter": ITER_HEAVY},
-    {"layers": LAYERS_BIG, "maxIter": ITER_MID},
     {"layers": LAYERS_BIG, "maxIter": ITER_HEAVY},
+    {"layers": LAYERS_BIG, "maxIter": ITER_MID},
+    {"layers": LAYERS_SMALL, "maxIter": ITER_HEAVY},
+    {"layers": LAYERS_SMALL, "maxIter": ITER_MID},
 ]
 
-print(f"\ndaftar {len(CANDIDATES)} kandidat hyperparameter MLP (urut dari termurah):")
+print(f"\ndaftar {len(CANDIDATES)} kandidat hyperparameter MLP (urut dari yang paling menjanjikan):")
 print(pd.DataFrame([{"layers": str(c["layers"]), "maxIter": c["maxIter"]} for c in CANDIDATES]).to_string(index=True))
 
 # %% [markdown]
@@ -556,6 +571,8 @@ print(
 # - Batas bawah: kelas dengan jumlah di bawah `floor_ratio x jumlah kelas terbesar` di-oversample dengan pengembalian (seluruh baris asli tetap dipertahankan), dengan faktor penggandaan maksimal `max_oversample_factor`.
 # - Kelas di antara kedua batas dibiarkan.
 #
+# Setelan final `cap_ratio=1.0`, `floor_ratio=0.10`, `max_oversample_factor=5` berarti tidak ada data kelas mayoritas yang dibuang: hanya kelas yang jumlahnya di bawah 10% kelas terbesar yang diperbanyak, dengan penggandaan paling banyak 5 kali. Setelan ini dipilih berdasarkan macro F1 dari perbandingan 8 setelan resampling plus 1 pembanding tanpa resampling. Model `[54, 64, 7]`, `maxIter=100` dilatih pada `strat_u < 0.2` dan dinilai pada validasi tetap `strat_u >= 0.8`, tanpa menyentuh test set. Macro F1 validasinya 0,624, dibanding 0,600 tanpa resampling dan 0,604–0,616 untuk setelan lain. Setelah resampling, partisi digabung kembali (`coalesce`) ke jumlah partisi data train asli. Penggabungan potongan per kelas melipatgandakan jumlah partisi, dan overhead tiap partisi membebani setiap iterasi `l-bfgs`. Hasil model praktis tidak berubah karena gradien dihitung dari seluruh data sekaligus (paling jauh selisih pembulatan floating-point).
+#
 # Hyperparameter memakai `best_params` dari kondisi baseline tanpa tuning ulang, sesuai keputusan tim. Seluruh parameter dan jumlah baris per kelas sebelum dan sesudah resampling dicatat di `final_fit.imbalance_method`.
 
 # %%
@@ -609,7 +626,9 @@ train_resampled, resample_info = resample_partial(
     max_oversample_factor=RESAMPLE_CFG["max_oversample_factor"],
     seed=RESAMPLE_CFG["seed"],
 )
-train_resampled = train_resampled.cache()
+n_partitions_target = train_full.rdd.getNumPartitions()
+train_resampled = train_resampled.coalesce(n_partitions_target).cache()
+resample_info["coalesce_partitions"] = int(n_partitions_target)
 counts_after = class_counts(train_resampled)
 resample_info["counts_after"] = {str(k): v for k, v in sorted(counts_after.items())}
 resample_info["n_before"] = int(n_train_full)
