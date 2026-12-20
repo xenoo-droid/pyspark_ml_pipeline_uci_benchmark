@@ -1,8 +1,8 @@
-# Framework Proyek PySpark Covertype
+# PySpark Covertype Pipeline Framework
 
-Dokumen ini menjelaskan struktur kerangka kerja di repo sebelum notebook ditulis.
+This document describes the modular codebase architecture behind the standalone Kaggle PySpark notebooks.
 
-## 1. Struktur Folder
+## 1. Repository Structure
 
 ```text
 pyspark_ml_pipeline_uci_benchmark/
@@ -18,32 +18,51 @@ pyspark_ml_pipeline_uci_benchmark/
 │   ├── build_notebooks.py
 │   └── verify_notebooks.py
 ├── notebooks_src/
+│   ├── 00_shared.py
+│   ├── 01_LR.py
+│   ├── 02_RF.py
+│   ├── 03_MLP.py
+│   └── 04_comparison.py
 ├── notebooks/
+│   ├── 00_shared.ipynb
+│   ├── 01_LR.ipynb
+│   ├── 02_RF.ipynb
+│   ├── 03_MLP.ipynb
+│   └── 04_comparison.ipynb
 ├── results/
-└── docs/
-    ├── DECISIONS.md
-    └── FRAMEWORK.md
+│   ├── 00_shared/
+│   ├── 01_LR/
+│   ├── 02_RF/
+│   ├── 03_MLP/
+│   └── 04_comparison/
+├── docs/
+│   ├── DECISIONS.md
+│   ├── FRAMEWORK.md
+│   └── GUIDE.md
+└── README.md
 ```
 
-## 2. Fungsi Tiap Modul di `common/`
+Each folder under `results/` stores lightweight JSON metrics, JSONL CV logs, CSV tables (in `04_comparison/`), and a dedicated `figures/` subfolder. Heavy Parquet splits (`shared/`), raw archives, and temporary caches are excluded via `.gitignore`.
 
-| Modul | Tanggung jawab |
+## 2. Responsibilities of `common/` Modules
+
+| Module | Responsibility |
 |---|---|
-| `schema.py` | Daftar 54 nama fitur, 7 nama kelas, indeks kolom label, dan fungsi `parse_line` untuk mengurai CSV |
-| `spark_env.py` | Pembuat `SparkSession`, pencatat info hardware dan Spark (`env_info`), pencari dataset di Kaggle/UCI (`locate_covtype`), pencari folder parquet bersama (`locate_shared_dir`), serta `save_json` / `load_json` |
-| `splits.py` | Split stratified 80/20 via `sampleBy` dan `left_anti` join (`split_train_test_sample_by`), kolom `strat_u` (`add_stratified_u`), subsample dan fold stratified (`subsample_with_folds`), serta bobot kelas (`add_class_weights`) |
-| `metrics.py` | Agregasi confusion matrix 7x7 di Spark (`confusion_matrix_from_df`), perhitungan terpusat semua metrik (`compute_metrics_from_cm`), dan evaluator custom `MacroF1Evaluator` lewat `make_macro_f1_evaluator` |
-| `tuning.py` | Loop `CrossValidator` satu kandidat per iterasi dengan log JSONL yang bisa dilanjutkan dan pagar waktu (`run_cv_with_budget`), plus helper `apply_stage_params` |
-| `results_io.py` | Pembangun dan validator konsistensi JSON hasil model (`build_model_result`, `validate_model_result`, `save_model_result`, `load_model_result`) serta JSON kalibrasi (`build_calibration_result`) |
+| `schema.py` | Lists the 54 feature names, 7 forest cover class names, label column constants, and CSV line parser `parse_line` |
+| `spark_env.py` | Builds the local `SparkSession`, collects hardware/Spark metadata (`env_info`), locates Covertype on Kaggle or UCI (`locate_covtype`), locates shared Parquet splits (`locate_shared_dir`), and wraps `save_json` / `load_json` |
+| `splits.py` | Implements disjoint stratified 80/20 split via `sampleBy` + `left_anti` join (`split_train_test_sample_by`), deterministic `strat_u` column (`add_stratified_u`), stratified CV subsampling & fold assignment (`subsample_with_folds`), and inverse-frequency class weights (`add_class_weights`) |
+| `metrics.py` | Aggregates Spark predictions into a 7x7 confusion matrix (`confusion_matrix_from_df`), computes centralized metrics (`compute_metrics_from_cm`), and provides the custom `MacroF1Evaluator` via `make_macro_f1_evaluator` |
+| `tuning.py` | Runs one `CrossValidator` per candidate with resumable JSONL logging and a time-budget guard (`run_cv_with_budget`), plus `apply_stage_params` |
+| `results_io.py` | Builds and strictly validates model result JSON schemas (`build_model_result`, `validate_model_result`, `save_model_result`, `load_model_result`) and calibration JSON payloads (`build_calibration_result`, `save_calibration_result`, `load_calibration_result`) |
 
-Semua import PySpark berada di dalam fungsi agar modul tetap bisa di-import dan diuji lokal tanpa Spark terpasang.
+All PySpark imports sit lazily inside functions so every helper module can be imported, linted, and tested locally without Spark or Java installed.
 
-## 3. Alur Build dan Verifikasi di `tools/`
+## 3. Build and Verification Workflow in `tools/`
 
-- `tools/build_notebooks.py`: membaca sumber sel dari `notebooks_src/<nama>.py`, menyisipkan modul `common/` sesuai profil notebook ke sel `## 0. Helper bersama`, membersihkan komentar judul serta import internal `common.`, lalu menulis `.ipynb` mandiri ke `notebooks/`.
-- `tools/verify_notebooks.py`: memeriksa seluruh `common/*.py`, `tools/*.py`, dan `notebooks/*.ipynb`.
+- `tools/build_notebooks.py`: parses cell-marked scripts from `notebooks_src/<name>.py`, injects the selected `common/` modules into cell `## 0. Helper bersama`, strips title `#` comments and internal `common.` imports while deduplicating top-level imports, and writes standalone `.ipynb` files to `notebooks/`.
+- `tools/verify_notebooks.py`: audits every `common/*.py`, `tools/*.py`, and `notebooks/*.ipynb` file for syntax errors, undefined cross-cell names, docstring violations, comment rules, and sequential numbered Markdown headings.
 
-## 4. Aturan Komentar dan Kebersihan Kode
+## 4. Comment and Code Hygiene Rules
 
-- File `.py` di `common/` dan `tools/` hanya memakai komentar `#` untuk judul program di baris 1 dan tepat 1 baris judul di atas setiap `def` atau `class` pada indentasi yang sama. Tidak ada komentar inline, komentar di dalam body, atau docstring.
-- Sel kode di `notebooks/` dan `notebooks_src/` wajib nol komentar (`tokenize.COMMENT == 0`), nol docstring, lolos `ast.parse`, tidak punya variabel tak terdefinisi lintas sel, dan setiap sel kode diawali sel Markdown bernomor `## N. Judul`.
+- Framework `.py` files under `common/` and `tools/` allow `#` comments only on line 1 (program title) and exactly 1 standalone title line directly above each `def` or `class` at matching indentation. Inline comments, body comments, and docstrings are prohibited.
+- Notebook code cells under `notebooks/` and `notebooks_src/` must contain zero comments (`tokenize.COMMENT == 0`), zero docstrings, pass `ast.parse`, have zero undefined names across cells, and be preceded by sequential numbered Markdown headings (`## N. Title`).

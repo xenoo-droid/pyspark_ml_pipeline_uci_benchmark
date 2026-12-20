@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-12-20T09:24:38.136571+00:00",
+  "generated_at": "2026-12-20T09:38:03.416369+00:00",
   "execution_env": {
     "python": "3.14.3",
     "java": "java version \"25.0.2\" 2026-01-20 LTS",
@@ -1103,7 +1103,7 @@
         "lr_share_pct": 2.385833392415109
       }
     ],
-    "mlp_note": "interpret=None (PySpark MultilayerPerceptronClassifier tidak mengekspos bobot fitur yang mudah diinterpretasikan per fitur)"
+    "mlp_note": "interpret=None (PySpark MultilayerPerceptronClassifier does not expose directly interpretable per-feature weights)"
   },
   "calibration_curves": [
     {
@@ -1307,27 +1307,27 @@
   "artifacts": [
     {
       "file": "figures/01_overall_metrics_comparison.png",
-      "bytes": 83560
+      "bytes": 83133
     },
     {
       "file": "figures/02_per_class_f1_heatmap.png",
-      "bytes": 158214
+      "bytes": 156808
     },
     {
       "file": "figures/03_confusion_matrices_all.png",
-      "bytes": 316935
+      "bytes": 314734
     },
     {
       "file": "figures/04_overfitting_gap.png",
-      "bytes": 106769
+      "bytes": 107561
     },
     {
       "file": "figures/05_feature_interpretation_rf_vs_lr.png",
-      "bytes": 151875
+      "bytes": 155015
     },
     {
       "file": "figures/06_learning_and_scaling_curves.png",
-      "bytes": 143058
+      "bytes": 142909
     },
     {
       "file": "comparison_overall.csv",

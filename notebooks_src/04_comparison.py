@@ -1,23 +1,23 @@
 # %% [markdown]
-# # 04 Comparison: Validasi Silang dan Perbandingan Tiga Model PySpark (Covertype)
+# # 04 Comparison: Cross-Validation Audit and Three-Model Benchmark (UCI Covertype)
 #
-# Notebook ini menggabungkan, memvalidasi silang, dan menganalisis seluruh hasil eksperimen `00_shared`, `01_LR` (Haryo Seno Raihan Maulana Luqman), `02_RF` (Muhammad Hafizh Basita Sutanto), dan `03_MLP` (Fahmi Dzulqarnaini) pada dataset UCI Covertype.
-# Tidak ada sesi Spark atau training ulang yang dijalankan di sini; seluruh tabel dan grafik dibangun langsung dari artefak JSON tervalidasi di `results/` menggunakan Python, NumPy, Pandas, dan Matplotlib.
+# This notebook consolidates, cross-validates, and analyzes all experimental artifacts produced by `00_shared`, `01_LR` (Haryo Seno Raihan Maulana Luqman), `02_RF` (Muhammad Hafizh Basita Sutanto), and `03_MLP` (Fahmi Dzulqarnaini) on the UCI Covertype dataset.
+# No Spark session or model retraining runs here; every table and figure is generated directly from validated JSON artifacts under `results/` using Python, NumPy, Pandas, and Matplotlib.
 #
-# Checklist menjalankan di Kaggle (identik dengan lokal):
-# 1. Unggah file `notebooks/04_comparison.ipynb` ke Kaggle (bukan `notebooks_src/04_comparison.py`).
-# 2. Lampirkan output notebook `00_shared`, `01_LR`, `02_RF`, dan `03_MLP` lewat `Add Input -> Notebooks` (atau satu Kaggle Dataset berisi struktur folder `results/`).
-# 3. Pastikan Accelerator disetel ke `None` (CPU) karena notebook ini hanya membaca JSON dan membuat grafik.
-# 4. Jalankan seluruh sel berurutan lewat `Save & Run All`. Hasil akan tersimpan di `/kaggle/working/results/04_comparison/`.
+# Checklist for Kaggle execution (identical behavior to local runs):
+# 1. Upload `notebooks/04_comparison.ipynb` to Kaggle (do not upload `notebooks_src/04_comparison.py`).
+# 2. Attach the outputs of `00_shared`, `01_LR`, `02_RF`, and `03_MLP` via `Add Input -> Notebooks` (or a single Kaggle Dataset preserving the `results/` folder structure).
+# 3. Keep Accelerator set to `None` (CPU) because this notebook only parses JSON files and renders figures.
+# 4. Run all cells sequentially with `Save & Run All`. Outputs are written to `/kaggle/working/results/04_comparison/`.
 #
-# Checklist menjalankan di lokal:
-# 1. Buka langsung `notebooks/04_comparison.ipynb` di JupyterLab dari root repo atau folder `notebooks/`, lalu `Run All`.
-# 2. Atau jalankan perintah `jupyter nbconvert --to notebook --execute --inplace notebooks/04_comparison.ipynb`.
-# 3. Hasil otomatis tersimpan ke `results/04_comparison/` dan `results/04_comparison/figures/`.
+# Checklist for local execution:
+# 1. Open `notebooks/04_comparison.ipynb` in JupyterLab from the repository root or `notebooks/`, then select `Run All`.
+# 2. Alternatively run `jupyter nbconvert --to notebook --execute --inplace notebooks/04_comparison.ipynb`.
+# 3. Outputs are written directly to `results/04_comparison/` and `results/04_comparison/figures/`.
 
 # %% [markdown]
-# ## 1. Setup lingkungan dan resolver direktori lokal maupun Kaggle
-# Mendeteksi apakah notebook berjalan di Kaggle atau di repo lokal, mengatur gaya grafik Matplotlib agar seragam, lalu menyiapkan fungsi pencari file artefak lintas struktur folder bercabang (`results/<tahap>/`) maupun output datar Kaggle. Notebook ini sengaja tidak memanggil `resolve_dirs()` agar tidak membuat folder `shared/` liar saat dieksekusi lokal.
+# ## 1. Environment setup and dual local/Kaggle path resolver
+# Detects whether execution happens on Kaggle or inside the local repository, configures unified Matplotlib styling, and defines artifact lookup helpers supporting both branched repository folders (`results/<stage>/`) and flat Kaggle notebook outputs. `resolve_dirs()` is intentionally bypassed so local runs never create stray `shared/` directories.
 
 # %%
 import matplotlib.pyplot as plt
@@ -85,11 +85,11 @@ def locate_artifact(rel_subpath, required=True):
     if required:
         searched = ", ".join(str(r) for r in INPUT_ROOTS)
         raise FileNotFoundError(
-            f"File artefak '{rel_subpath}' tidak ditemukan. "
-            f"Lokasi yang dicek: {searched}. "
-            "Di Kaggle, pastikan output notebook 00_shared, 01_LR, 02_RF, dan 03_MLP "
-            "sudah dilampirkan lewat 'Add Input -> Notebooks' (disimpan dengan Save & Run All). "
-            "Di lokal, pastikan struktur folder results/<tahap>/ lengkap."
+            f"Artifact file '{rel_subpath}' was not found. "
+            f"Searched locations: {searched}. "
+            "On Kaggle, confirm that the outputs of notebooks 00_shared, 01_LR, 02_RF, and 03_MLP "
+            "are attached via 'Add Input -> Notebooks' (saved using Save & Run All). "
+            "Locally, confirm that results/<stage>/ contains all expected files."
         )
     return None
 
@@ -134,8 +134,8 @@ print("FIG_DIR:", FIG_DIR)
 print("EXEC_ENV:", json.dumps(EXEC_ENV, indent=2))
 
 # %% [markdown]
-# ## 2. Muat dan validasi silang seluruh file JSON hasil tim
-# Memuat ringkasan EDA `00_shared`, metadata split `shared_meta.json`, 3 file kalibrasi, 3 log CV JSONL, dan 6 file hasil model (`baseline` dan `imbalance`). Setiap file hasil model divalidasi ulang lewat `load_model_result()` yang menghitung ulang seluruh metrik dari confusion matrix 7x7 (`tol <= 1e-9`). Notebook juga memastikan semua model memakai test set identik (`116.197` baris), evaluasi train identik (`464.815` baris), platform Kaggle CPU, dan versi Spark yang sama.
+# ## 2. Load and cross-validate all team JSON artifacts
+# Loads the `00_shared` RDD exploration summary, `shared_meta.json` split metadata, 3 calibration JSON files, 3 resumable CV JSONL logs, and 6 model result JSON files (`baseline` and `imbalance`). Each model JSON is re-verified with `load_model_result()`, which recomputes every metric directly from the 7x7 confusion matrices (`tol <= 1e-9`). This cell also asserts identical test counts (`116,197` rows), identical train evaluation counts (`464,815` rows), identical Kaggle CPU platform, and identical Spark version across all six runs.
 
 # %%
 MODEL_SPECS = [
@@ -193,17 +193,17 @@ for key, label, folder, expected_owner in MODEL_SPECS:
         tr_sums = [sum(row) for row in res["confusion"]["train"]]
         te_sums = [sum(row) for row in res["confusion"]["test"]]
         assert tr_sums == expected_train_counts, (
-            f"Distribusi train {key}_{cond} tidak cocok dengan shared_meta: {tr_sums}"
+            f"Train class counts for {key}_{cond} do not match shared_meta: {tr_sums}"
         )
         assert te_sums == expected_test_counts, (
-            f"Distribusi test {key}_{cond} tidak cocok dengan shared_meta: {te_sums}"
+            f"Test class counts for {key}_{cond} do not match shared_meta: {te_sums}"
         )
         assert res["env"].get("platform") == "kaggle", (
-            f"{key}_{cond} bukan dari Kaggle: {res['env'].get('platform')}"
+            f"{key}_{cond} did not execute on Kaggle: {res['env'].get('platform')}"
         )
         platforms_seen.add(res["env"].get("platform"))
         sparks_seen.add(res["env"].get("spark_version"))
-        assert res["owner"] == expected_owner, f"Owner tidak cocok pada {key}_{cond}: {res['owner']}"
+        assert res["owner"] == expected_owner, f"Unexpected owner on {key}_{cond}: {res['owner']}"
 
         validation_rows.append(
             {
@@ -214,19 +214,19 @@ for key, label, folder, expected_owner in MODEL_SPECS:
             }
         )
 
-assert len(platforms_seen) == 1, f"Platform tidak seragam: {platforms_seen}"
-assert len(sparks_seen) == 1, f"Versi Spark tidak seragam: {sparks_seen}"
+assert len(platforms_seen) == 1, f"Inconsistent runtime platforms: {platforms_seen}"
+assert len(sparks_seen) == 1, f"Inconsistent Spark versions: {sparks_seen}"
 
 validation_df = pd.DataFrame(validation_rows)
 print(f"Dataset: {shared_meta['dataset']} | total={eda_rdd['n_rows']} | train={n_train_expected} | test={n_test_expected}")
-print(f"Rasio imbalance kelas: {eda_rdd['class_imbalance_ratio']}x | platform={sorted(platforms_seen)} | spark={sorted(sparks_seen)}")
-print("Catatan: mlp_imbalance dilatih pada 503.823 baris resampling train, namun dievaluasi pada 464.815 baris train asli agar gap train-test sebanding.")
+print(f"Class imbalance ratio: {eda_rdd['class_imbalance_ratio']}x | platform={sorted(platforms_seen)} | spark={sorted(sparks_seen)}")
+print("Note: mlp_imbalance was fitted on 503,823 partially resampled train rows, then evaluated on the original 464,815 train rows for fair train-test gap comparison.")
 print()
 print(validation_df[["artifact", "status", "note"]].to_string(index=False))
 
 # %% [markdown]
-# ## 3. Tabel perbandingan utama 3 model x 2 kondisi dan dampak penanganan imbalance
-# Menyusun tabel performa utama pada test set identik (`116.197` baris) serta tabel selisih (`imbalance - baseline`) per model untuk melihat perubahan macro F1, accuracy, weighted F1, balanced accuracy, dan waktu fit final. Grafik `01_overall_metrics_comparison.png` membandingkan ketiga metrik kunci secara berdampingan.
+# ## 3. Overall benchmark table (3 models x 2 conditions) and imbalance impact
+# Builds the primary comparison table on the identical held-out test set (`116,197` rows) along with the `imbalance - baseline` delta table for Macro F1, Accuracy, Weighted F1, Balanced Accuracy, and final fit time. Figure `01_overall_metrics_comparison.png` displays the three headline metrics side by side.
 
 # %%
 overall_rows = []
@@ -272,7 +272,7 @@ display_cols = [
     "fit_seconds",
     "imbalance_method",
 ]
-print("=== TABEL PERBANDINGAN UTAMA (TEST SET = 116.197 BARIS) ===")
+print("=== OVERALL BENCHMARK TABLE (TEST SET = 116,197 ROWS) ===")
 print(overall_df[display_cols].to_string(index=False, float_format=lambda x: f"{x:.4f}"))
 
 delta_rows = []
@@ -292,18 +292,17 @@ for key, label, folder, owner in MODEL_SPECS:
     )
 
 delta_df = pd.DataFrame(delta_rows)
-print("\n=== DAMPAK PENANGANAN IMBALANCE (IMBALANCE - BASELINE) ===")
+print("\n=== IMBALANCE HANDLING IMPACT (IMBALANCE - BASELINE) ===")
 print(delta_df.to_string(index=False, float_format=lambda x: f"{x:+.4f}"))
 
 fig, axes = plt.subplots(1, 3, figsize=(15, 4.9))
 metric_specs = [
-    ("test_macro_f1", "Test Macro F1 (Metrik Utama)"),
+    ("test_macro_f1", "Test Macro F1 (Primary Metric)"),
     ("test_accuracy", "Test Accuracy"),
     ("test_balanced_accuracy", "Test Balanced Accuracy"),
 ]
 x = np.arange(len(MODEL_SPECS))
 width = 0.35
-model_xticks = [label for _, label, _, _ in MODEL_SPECS]
 
 for ax, (col, title) in zip(axes, metric_specs):
     base_vals = [
@@ -323,18 +322,18 @@ for ax, (col, title) in zip(axes, metric_specs):
     ax.set_xticklabels(["LR", "MLP", "RF"])
     ax.set_ylim(0, 1.08)
     ax.set_title(title)
-    ax.set_ylabel("Skor")
+    ax.set_ylabel("Score")
     ax.grid(axis="y", alpha=0.28)
     ax.legend(loc="upper left")
 
-fig.suptitle("Perbandingan Performa Tiga Model PySpark pada UCI Covertype (Test Set = 116.197)", y=1.02, fontsize=12.5)
+fig.suptitle("Three-Model PySpark Performance on UCI Covertype (Test Set = 116,197)", y=1.02, fontsize=12.5)
 fig.tight_layout()
 fig.savefig(FIG_DIR / "01_overall_metrics_comparison.png", dpi=150, bbox_inches="tight")
 plt.show()
 
 # %% [markdown]
-# ## 4. Perbandingan F1, Precision, dan Recall per kelas (7 kelas x 6 konfigurasi)
-# Membedah performa di setiap jenis tutupan hutan, terutama empat kelas minoritas (`Cottonwood/Willow`, `Aspen`, `Douglas-fir`, `Krummholz`), lalu memvisualisasikan heatmap F1 dan perubahan F1 akibat penanganan imbalance pada `02_per_class_f1_heatmap.png`.
+# ## 4. Per-class F1, Precision, and Recall analysis (7 classes x 6 configurations)
+# Breaks down classification quality across all seven forest cover types, focusing on the four minority classes (`Cottonwood/Willow`, `Aspen`, `Douglas-fir`, `Krummholz`). Figure `02_per_class_f1_heatmap.png` combines the annotated Test F1 heatmap with the class-level imbalance delta chart.
 
 # %%
 per_class_rows = []
@@ -368,7 +367,7 @@ f1_export = f1_pivot.copy()
 f1_export.insert(0, "class_name", [CLASS_NAMES[i] for i in f1_export.index])
 f1_export.insert(1, "support_test", [int(support_series[i]) for i in f1_export.index])
 
-print("=== TEST F1 PER KELAS ===")
+print("=== PER-CLASS TEST F1 ===")
 print(f1_export.to_string(float_format=lambda x: f"{x:.4f}"))
 
 minority_ids = [3, 4, 5, 6]
@@ -384,7 +383,7 @@ for cid in minority_ids:
     min_rows.append(row)
 
 minority_delta_df = pd.DataFrame(min_rows)
-print("\n=== PERUBAHAN RECALL, PRECISION, DAN F1 KELAS MINORITAS (IMBALANCE - BASELINE) ===")
+print("\n=== MINORITY CLASS RECALL, PRECISION, AND F1 DELTAS (IMBALANCE - BASELINE) ===")
 print(minority_delta_df.to_string(index=False, float_format=lambda x: f"{x:+.3f}"))
 
 fig, axes = plt.subplots(1, 2, figsize=(15.5, 5.6), gridspec_kw={"width_ratios": [1.25, 1.0]})
@@ -401,7 +400,7 @@ for i in range(N_CLASSES):
         val = heat_vals[i, j]
         txt_color = "white" if val >= 0.62 else "#111111"
         axes[0].text(j, i, f"{val:.3f}", ha="center", va="center", color=txt_color, fontsize=8.5)
-axes[0].set_title("Heatmap Test F1 per Kelas (7 Kelas x 6 Konfigurasi)")
+axes[0].set_title("Per-Class Test F1 Heatmap (7 Classes x 6 Configurations)")
 cbar = fig.colorbar(im, ax=axes[0], fraction=0.042, pad=0.03)
 cbar.set_label("F1-score")
 
@@ -420,7 +419,7 @@ axes[1].set_yticks(y_pos)
 axes[1].set_yticklabels([f"{i}: {CLASS_NAMES[i]}" for i in range(N_CLASSES)])
 axes[1].invert_yaxis()
 axes[1].set_xlabel("Delta Test F1 (Imbalance - Baseline)")
-axes[1].set_title("Dampak Imbalance terhadap Test F1 per Kelas")
+axes[1].set_title("Imbalance Handling Impact on Per-Class Test F1")
 axes[1].grid(axis="x", alpha=0.28)
 axes[1].legend(loc="lower right")
 
@@ -429,8 +428,8 @@ fig.savefig(FIG_DIR / "02_per_class_f1_heatmap.png", dpi=150, bbox_inches="tight
 plt.show()
 
 # %% [markdown]
-# ## 5. Confusion matrix test 2x3 dan analisis pasangan kelas paling sering tertukar
-# Memplot confusion matrix test ternormalisasi baris (persentase terhadap jumlah aktual tiap kelas) dalam grid `2x3` (`03_confusion_matrices_all.png`) supaya performa dan pola salah klasifikasi kelas minoritas tetap terlihat jelas. Sel ini juga mengekstrak pasangan `(kelas_aktual -> kelas_prediksi)` dengan jumlah kesalahan terbesar pada setiap model dan kondisi.
+# ## 5. Row-normalized test confusion matrices (2x3) and top misclassified pairs
+# Renders row-normalized test confusion matrices (percentage of true class support) across a `2x3` grid in `03_confusion_matrices_all.png` so minority-class recall and spillover errors remain readable. Also extracts the top `(true_class -> predicted_class)` error pairs for every model and condition.
 
 # %%
 fig, axes = plt.subplots(2, 3, figsize=(16.5, 10.2))
@@ -455,11 +454,11 @@ for row_idx, cond in enumerate(("baseline", "imbalance")):
         ax.set_xticklabels(CLASS_SHORT, rotation=30, ha="right", fontsize=8)
         ax.set_yticklabels(CLASS_SHORT, fontsize=8)
         if col_idx == 0:
-            ax.set_ylabel("Kelas Aktual")
+            ax.set_ylabel("True Class")
         if row_idx == 1:
-            ax.set_xlabel("Kelas Prediksi")
+            ax.set_xlabel("Predicted Class")
 
-fig.suptitle("Confusion Matrix Test Ternormalisasi Baris (%) — Baris Atas: Baseline, Baris Bawah: Imbalance", y=1.01, fontsize=13)
+fig.suptitle("Row-Normalized Test Confusion Matrices (%) - Top: Baseline, Bottom: Imbalance", y=1.01, fontsize=13)
 fig.tight_layout()
 fig.savefig(FIG_DIR / "03_confusion_matrices_all.png", dpi=150, bbox_inches="tight")
 plt.show()
@@ -496,7 +495,7 @@ for key, label, _, _ in MODEL_SPECS:
             confused_rows.append(item)
 
 confused_pairs_df = pd.DataFrame(confused_rows)
-print("=== TOP-5 PASANGAN KELAS PALING SERING TERTUKAR PER KONFIGURASI ===")
+print("=== TOP-5 MISCLASSIFIED CLASS PAIRS PER CONFIGURATION ===")
 for tag in tag_order:
     sub = confused_pairs_df[(confused_pairs_df["tag"] == tag) & (confused_pairs_df["rank"] <= 5)]
     print(f"\n[{tag}]")
@@ -508,8 +507,8 @@ for tag in tag_order:
     )
 
 # %% [markdown]
-# ## 6. Ringkasan tuning CV, hyperparameter terbaik, dan status pagar waktu
-# Merangkum setup validasi silang, jumlah kandidat yang sempat selesai dalam anggaran 60 menit, status `stopped_early`, hyperparameter terbaik, status `hit_max_iter` pada fit final, serta waktu rata-rata dan maksimum per kandidat dari log JSONL.
+# ## 6. Cross-validation tuning summary, best hyperparameters, and time-guard status
+# Summarizes CV subsampling settings, candidates completed within the 60-minute budget, `stopped_early` flags, selected hyperparameters, `hit_max_iter` convergence status on final fits, and candidate duration statistics from the JSONL checkpoints.
 
 # %%
 tuning_rows = []
@@ -543,7 +542,7 @@ for key, label, folder, owner in MODEL_SPECS:
     )
 
 tuning_df = pd.DataFrame(tuning_rows)
-print("=== RINGKASAN TUNING CV (ANGGARAN 60 MENIT / 3600 DETIK PER MODEL) ===")
+print("=== CV TUNING SUMMARY (60-MINUTE / 3,600-SECOND BUDGET PER MODEL) ===")
 print(
     tuning_df[
         [
@@ -560,14 +559,14 @@ print(
         ]
     ].to_string(index=False, float_format=lambda x: f"{x:.3f}")
 )
-print("\nHyperparameter terbaik dan strategi imbalance:")
+print("\nSelected best hyperparameters and imbalance strategies:")
 for _, r in tuning_df.iterrows():
     print(f"- {r['model']}: best_params={r['best_params']} | imbalance={r['imbalance_strategy']}")
 
-print("\n=== CATATAN KETERBATASAN TUNING & KONVERGENSI ===")
-print("- LR: 13/13 kandidat selesai penuh (40,5 menit), tetapi hit_max_iter=True pada maxIter=300.")
-print("- RF: 4/12 kandidat selesai (42,1 menit, stopped_early=True oleh pagar waktu 60 menit); kandidat prioritas terkuat dijalankan di urutan awal.")
-print("- MLP: 2/4 kandidat selesai (31,9 menit, stopped_early=True oleh pagar waktu 60 menit); hit_max_iter=True pada maxIter=200.")
+print("\n=== TUNING AND CONVERGENCE CAVEATS ===")
+print("- LR: 13/13 candidates completed (40.5 min), reached hit_max_iter=True at maxIter=300.")
+print("- RF: 4/12 candidates completed (42.1 min, stopped_early=True by 60-min guard); highest-priority candidates ran first.")
+print("- MLP: 2/4 candidates completed (31.9 min, stopped_early=True by 60-min guard); reached hit_max_iter=True at maxIter=200.")
 
 for key, _, _, _ in MODEL_SPECS:
     logs = cv_logs[key]
@@ -583,12 +582,12 @@ for key, _, _, _ in MODEL_SPECS:
             for r in logs
         ]
     ).sort_values("cv_score", ascending=False)
-    print(f"\n--- Log CV {key.upper()} ({len(df_log)} kandidat, urut skor terbaik) ---")
+    print(f"\n--- CV Log {key.upper()} ({len(df_log)} candidates, sorted by best score) ---")
     print(df_log.to_string(index=False, float_format=lambda x: f"{x:.4f}"))
 
 # %% [markdown]
-# ## 7. Analisis overfitting (Train vs Test gap) dan kurva konvergensi loss MLP
-# Membandingkan skor train dan test untuk mendeteksi apakah model mengalami underfitting (gap mendekati nol dengan skor rendah) atau overfitting (gap lebar). Panel kanan menampilkan kurva loss `objective_history` 200 iterasi MLP baseline vs imbalance untuk membuktikan apakah optimasi sudah melandai atau masih turun saat mencapai batas iterasi.
+# ## 7. Overfitting analysis (Train vs Test gap) and MLP loss convergence
+# Compares train and test metrics to diagnose underfitting (near-zero gap at low score) versus overfitting (wide train-test gap). The right panel plots the 200-iteration L-BFGS objective loss curve for MLP baseline and imbalance to verify whether optimization remained active at the iteration cap.
 
 # %%
 overfit_cols = [
@@ -600,7 +599,7 @@ overfit_cols = [
     "test_accuracy",
     "overfit_gap_accuracy",
 ]
-print("=== GAP TRAIN VS TEST (OVERFITTING CHECK) ===")
+print("=== TRAIN VS TEST GENERALIZATION GAP ===")
 print(overall_df[overfit_cols].to_string(index=False, float_format=lambda x: f"{x:.4f}"))
 
 fig, axes = plt.subplots(1, 2, figsize=(14.2, 5.0), gridspec_kw={"width_ratios": [1.15, 1.0]})
@@ -620,7 +619,7 @@ axes[0].set_xticks(x_tags)
 axes[0].set_xticklabels(overall_df["tag"], rotation=20, ha="right")
 axes[0].set_ylim(0, 1.09)
 axes[0].set_ylabel("Macro F1")
-axes[0].set_title("Train vs Test Macro F1 dan Gap Generalisasi")
+axes[0].set_title("Train vs Test Macro F1 and Generalization Gap")
 axes[0].grid(axis="y", alpha=0.28)
 axes[0].legend(loc="upper left")
 
@@ -630,7 +629,7 @@ if mlp_base_hist:
     axes[1].plot(
         range(1, len(mlp_base_hist) + 1),
         mlp_base_hist,
-        label=f"MLP Baseline (akhir={mlp_base_hist[-1]:.4f})",
+        label=f"MLP Baseline (final={mlp_base_hist[-1]:.4f})",
         color=COND_COLORS["baseline"],
         linewidth=1.8,
     )
@@ -638,13 +637,13 @@ if mlp_imb_hist:
     axes[1].plot(
         range(1, len(mlp_imb_hist) + 1),
         mlp_imb_hist,
-        label=f"MLP Imbalance (akhir={mlp_imb_hist[-1]:.4f})",
+        label=f"MLP Imbalance (final={mlp_imb_hist[-1]:.4f})",
         color=COND_COLORS["imbalance"],
         linewidth=1.8,
     )
-axes[1].set_xlabel("Iterasi L-BFGS")
-axes[1].set_ylabel("Nilai Fungsi Objektif (Loss)")
-axes[1].set_title("Kurva Loss Training MLP (200 Iterasi, Masih Menurun)")
+axes[1].set_xlabel("L-BFGS Iteration")
+axes[1].set_ylabel("Objective Value (Loss)")
+axes[1].set_title("MLP Training Loss Curves (200 L-BFGS Iterations)")
 axes[1].grid(True, alpha=0.28)
 axes[1].legend(loc="upper right")
 
@@ -653,8 +652,8 @@ fig.savefig(FIG_DIR / "04_overfitting_gap.png", dpi=150, bbox_inches="tight")
 plt.show()
 
 # %% [markdown]
-# ## 8. Interpretasi fitur: RF Feature Importances vs LR Coefficients
-# Membandingkan fitur yang paling memengaruhi Random Forest (`feature_importances` Gini) dan Logistic Regression (`mean |coef|` lintas 7 kelas). Karena LR terbaik memakai `regParam=0.0`, kolom biner tanah (`Soil_Type`) yang sangat jarang bisa memperoleh bobot absolut sangat besar; karena itu, selain Top-15 keseluruhan, panel kanan menyandingkan porsi kontribusi RF dan LR secara adil khusus pada 10 fitur numerik terstandarisasi. MLP dicatat sebagai model black-box karena PySpark `MultilayerPerceptronClassifier` tidak mengekspos `interpret`.
+# ## 8. Feature interpretation: RF Gini Importances vs LR Coefficients
+# Compares feature influence between Random Forest (Gini `feature_importances`) and Logistic Regression (`mean |coef|` across 7 classes). Because unregularized LR (`regParam=0.0`) assigns large weights to rare one-hot `Soil_Type` columns, the right panel compares RF and LR relative contribution shares strictly across the 10 standardized numeric features. PySpark `MultilayerPerceptronClassifier` exposes `interpret=None` and is recorded as a black-box model.
 
 # %%
 rf_feat_names = results["rf"]["baseline"]["interpret"]["feature_names"]
@@ -665,7 +664,7 @@ lr_feat_names = results["lr"]["baseline"]["interpret"]["feature_names"]
 lr_coef_base = np.array(results["lr"]["baseline"]["interpret"]["coefficients"], dtype=float)
 lr_coef_imb = np.array(results["lr"]["imbalance"]["interpret"]["coefficients"], dtype=float)
 
-assert rf_feat_names == FEATURE_COLS and lr_feat_names == FEATURE_COLS, "Urutan nama fitur interpretasi tidak cocok"
+assert rf_feat_names == FEATURE_COLS and lr_feat_names == FEATURE_COLS, "Interpretation feature order mismatch"
 
 lr_mean_abs_base = np.mean(np.abs(lr_coef_base), axis=0)
 lr_mean_abs_imb = np.mean(np.abs(lr_coef_imb), axis=0)
@@ -694,19 +693,19 @@ num_df["lr_share_pct"] = num_df["lr_abs_coef_base"] / num_df["lr_abs_coef_base"]
 num_df = num_df.sort_values("rf_share_pct", ascending=False)
 rf_lr_num_corr = spearman_rank_corr(num_df["rf_imp_base"], num_df["lr_abs_coef_base"])
 
-print(f"Korelasi peringkat Spearman RF Base vs RF Imb (54 fitur): {rf_base_imb_corr:.4f}")
-print(f"Korelasi peringkat Spearman LR Base vs LR Imb (54 fitur): {lr_base_imb_corr:.4f}")
-print(f"Korelasi peringkat Spearman RF Base vs LR Base (54 fitur): {rf_lr_all_corr:.4f}")
-print(f"Korelasi peringkat Spearman RF Base vs LR Base (10 fitur numerik): {rf_lr_num_corr:.4f}")
-print("Catatan MLP: interpret=None (PySpark MultilayerPerceptronClassifier bersifat black-box per fitur).")
+print(f"Spearman rank correlation RF Base vs RF Imb (54 features): {rf_base_imb_corr:.4f}")
+print(f"Spearman rank correlation LR Base vs LR Imb (54 features): {lr_base_imb_corr:.4f}")
+print(f"Spearman rank correlation RF Base vs LR Base (54 features): {rf_lr_all_corr:.4f}")
+print(f"Spearman rank correlation RF Base vs LR Base (10 numeric features): {rf_lr_num_corr:.4f}")
+print("MLP note: interpret=None (PySpark MultilayerPerceptronClassifier is black-box per input feature).")
 
-print("\n=== TOP-15 FITUR RANDOM FOREST (BASELINE VS IMBALANCE) ===")
+print("\n=== TOP-15 RANDOM FOREST FEATURES (BASELINE VS IMBALANCE) ===")
 print(rf_top15[["feature", "feature_group", "rf_imp_base", "rf_imp_imb"]].to_string(index=False, float_format=lambda x: f"{x:.4f}"))
 
-print("\n=== TOP-15 FITUR LOGISTIC REGRESSION (MEAN |COEF| LINTAS 7 KELAS) ===")
+print("\n=== TOP-15 LOGISTIC REGRESSION FEATURES (MEAN |COEF| ACROSS 7 CLASSES) ===")
 print(lr_top15[["feature", "feature_group", "lr_abs_coef_base", "lr_abs_coef_imb"]].to_string(index=False, float_format=lambda x: f"{x:.4f}"))
 
-print("\n=== PERBANDINGAN ADIL PADA 10 FITUR NUMERIK TERSTANDARISASI (%) ===")
+print("\n=== 10 STANDARDIZED NUMERIC FEATURES COMPARISON (%) ===")
 print(num_df[["feature", "rf_share_pct", "lr_share_pct"]].to_string(index=False, float_format=lambda x: f"{x:.2f}%"))
 
 fig, axes = plt.subplots(1, 3, figsize=(18.5, 6.0))
@@ -719,7 +718,7 @@ axes[0].set_yticks(y_rf)
 axes[0].set_yticklabels(rf_top15["feature"], fontsize=8)
 axes[0].invert_yaxis()
 axes[0].set_xlabel("Gini Feature Importance")
-axes[0].set_title("Top-15 Fitur RF (Base vs Imbalance)")
+axes[0].set_title("Top-15 RF Features (Baseline vs Imbalance)")
 axes[0].grid(axis="x", alpha=0.28)
 axes[0].legend(loc="lower right")
 
@@ -729,8 +728,8 @@ axes[1].barh(y_lr, lr_top15["lr_abs_coef_base"], color=bar_colors_lr)
 axes[1].set_yticks(y_lr)
 axes[1].set_yticklabels(lr_top15["feature"], fontsize=8)
 axes[1].invert_yaxis()
-axes[1].set_xlabel("Mean |Koefisien| (regParam=0.0)")
-axes[1].set_title("Top-15 Fitur LR Base (Oranye=Biner, Biru=Numerik)")
+axes[1].set_xlabel("Mean |Coefficient| (regParam=0.0)")
+axes[1].set_title("Top-15 LR Baseline Features (Orange=Binary, Blue=Numeric)")
 axes[1].grid(axis="x", alpha=0.28)
 
 y_num = np.arange(len(num_df))
@@ -740,8 +739,8 @@ axes[2].barh(y_num + h_num / 2, num_df["lr_share_pct"], height=h_num, label="LR 
 axes[2].set_yticks(y_num)
 axes[2].set_yticklabels(num_df["feature"], fontsize=8)
 axes[2].invert_yaxis()
-axes[2].set_xlabel("Porsi Kontribusi Relatif (%)")
-axes[2].set_title("Perbandingan 10 Fitur Numerik (RF vs LR)")
+axes[2].set_xlabel("Relative Contribution Share (%)")
+axes[2].set_title("10 Standardized Numeric Features (RF vs LR Share)")
 axes[2].grid(axis="x", alpha=0.28)
 axes[2].legend(loc="lower right")
 
@@ -750,8 +749,8 @@ fig.savefig(FIG_DIR / "05_feature_interpretation_rf_vs_lr.png", dpi=150, bbox_in
 plt.show()
 
 # %% [markdown]
-# ## 9. Bonus: kurva belajar kalibrasi (5%-80%) dan trade-off efisiensi komputasi
-# Menggabungkan seluruh hasil uji ukuran data kalibrasi (`5%`, `20%`, `50%`, `80%`) dari ketiga model pada validasi tetap `92.961` baris (`strat_u >= 0.8`), serta memetakan trade-off antara waktu fit final dan skor test Macro F1 untuk keenam model final pada `06_learning_and_scaling_curves.png`.
+# ## 9. Bonus: calibration learning curves (5%-80%) and compute efficiency trade-off
+# Aggregates the four-point calibration size runs (`5%`, `20%`, `50%`, `80%`) across all three models on the fixed `92,961`-row validation split (`strat_u >= 0.8`), alongside the final fit time versus Test Macro F1 trade-off scatter plot in `06_learning_and_scaling_curves.png`.
 
 # %%
 cal_rows = []
@@ -786,10 +785,10 @@ for key, label, _, _ in MODEL_SPECS:
 cal_df = pd.DataFrame(cal_rows)
 corner_df = pd.DataFrame(corner_rows)
 
-print("=== HASIL KALIBRASI UKURAN DATA (VAL TETAP = 92.961 BARIS) ===")
+print("=== CALIBRATION SIZE CURVE RESULTS (FIXED VAL = 92,961 ROWS) ===")
 print(cal_df[["model", "frac", "n_train", "fit_seconds", "val_macro_f1", "val_accuracy"]].to_string(index=False, float_format=lambda x: f"{x:.4f}"))
 
-print("\n=== HASIL UJI POJOK KALIBRASI (CORNER TESTS) ===")
+print("\n=== CALIBRATION CORNER STRESS TESTS ===")
 print(corner_df.to_string(index=False, float_format=lambda x: f"{x:.4f}"))
 
 fig, axes = plt.subplots(1, 3, figsize=(16.5, 4.9))
@@ -800,16 +799,16 @@ for key, label, _, _ in MODEL_SPECS:
     axes[1].plot(sub["n_train"] / 1000.0, sub["val_macro_f1"], marker="o", label=f"{key.upper()} Macro F1", color=MODEL_COLORS[key], linewidth=1.8)
     axes[1].plot(sub["n_train"] / 1000.0, sub["val_accuracy"], marker="s", linestyle="--", label=f"{key.upper()} Acc", color=MODEL_COLORS[key], linewidth=1.2, alpha=0.75)
 
-axes[0].set_xlabel("Jumlah Baris Latih (ribu)")
-axes[0].set_ylabel("Waktu Fit Kalibrasi (detik)")
-axes[0].set_title("Skalabilitas Waktu Fit (Kalibrasi 5%-80%)")
+axes[0].set_xlabel("Training Rows (thousands)")
+axes[0].set_ylabel("Calibration Fit Time (s)")
+axes[0].set_title("Calibration Fit Time Scalability (5%-80%)")
 axes[0].grid(True, alpha=0.28)
 axes[0].legend(loc="upper left")
 
-axes[1].set_xlabel("Jumlah Baris Latih (ribu)")
-axes[1].set_ylabel("Skor Validasi Tetap")
+axes[1].set_xlabel("Training Rows (thousands)")
+axes[1].set_ylabel("Validation Score")
 axes[1].set_ylim(0.35, 0.90)
-axes[1].set_title("Kurva Belajar Kalibrasi (Val = 92.961)")
+axes[1].set_title("Calibration Learning Curves (Fixed Val = 92,961)")
 axes[1].grid(True, alpha=0.28)
 axes[1].legend(loc="lower right", ncol=2, fontsize=7.3)
 
@@ -840,10 +839,10 @@ for _, row in overall_df.iterrows():
     axes[2].annotate(tag, (row["fit_seconds"], row["test_macro_f1"]), xytext=(dx, dy), textcoords="offset points", fontsize=8)
 
 axes[2].set_xscale("log")
-axes[2].set_xlabel("Waktu Fit Final (detik, skala log)")
+axes[2].set_xlabel("Final Fit Time (seconds, log scale)")
 axes[2].set_ylabel("Test Macro F1")
 axes[2].set_ylim(0.45, 0.96)
-axes[2].set_title("Trade-off Waktu Fit Final vs Test Macro F1")
+axes[2].set_title("Final Fit Time vs Test Macro F1 Trade-off")
 axes[2].grid(True, which="both", alpha=0.25)
 
 fig.tight_layout()
@@ -851,8 +850,8 @@ fig.savefig(FIG_DIR / "06_learning_and_scaling_curves.png", dpi=150, bbox_inches
 plt.show()
 
 # %% [markdown]
-# ## 10. Simpan comparison_summary.json, tabel CSV, dan verifikasi kelengkapan artefak
-# Menyimpan 4 tabel CSV siap pakai dan 1 file JSON ringkasan terpadu ke `results/04_comparison/`, membaca ulang JSON untuk memastikan tidak korup, lalu memverifikasi seluruh 5 file data dan 6 file grafik PNG sudah terbentuk dengan ukuran lebih dari 0 byte.
+# ## 10. Export comparison_summary.json, CSV tables, and verify artifact inventory
+# Writes 4 summary CSV files and 1 consolidated JSON report to `results/04_comparison/`, reloads the JSON to confirm integrity, and checks that all 5 data files and 6 PNG figures exist and are non-empty.
 
 # %%
 csv_paths = {
@@ -877,11 +876,11 @@ expected_pngs = [
 artifact_inventory = []
 for name in expected_pngs:
     p = FIG_DIR / name
-    assert p.exists() and p.stat().st_size > 0, f"Grafik hilang atau kosong: {p}"
+    assert p.exists() and p.stat().st_size > 0, f"Missing or empty figure: {p}"
     artifact_inventory.append({"file": f"figures/{name}", "bytes": int(p.stat().st_size)})
 
 for csv_p in csv_paths.values():
-    assert csv_p.exists() and csv_p.stat().st_size > 0, f"CSV hilang atau kosong: {csv_p}"
+    assert csv_p.exists() and csv_p.stat().st_size > 0, f"Missing or empty CSV: {csv_p}"
     artifact_inventory.append({"file": csv_p.name, "bytes": int(csv_p.stat().st_size)})
 
 top_confused_dict = {}
@@ -923,7 +922,7 @@ summary_obj = {
         "rf_top15": rf_top15.to_dict(orient="records"),
         "lr_top15": lr_top15.to_dict(orient="records"),
         "numeric10_comparison": num_df[["feature", "rf_imp_base", "rf_share_pct", "lr_abs_coef_base", "lr_share_pct"]].to_dict(orient="records"),
-        "mlp_note": "interpret=None (PySpark MultilayerPerceptronClassifier tidak mengekspos bobot fitur yang mudah diinterpretasikan per fitur)",
+        "mlp_note": "interpret=None (PySpark MultilayerPerceptronClassifier does not expose directly interpretable per-feature weights)",
     },
     "calibration_curves": cal_df.to_dict(orient="records"),
     "corner_tests": corner_df.to_dict(orient="records"),
@@ -939,6 +938,6 @@ assert summary_path.stat().st_size > 0
 artifact_inventory.append({"file": summary_path.name, "bytes": int(summary_path.stat().st_size)})
 inv_df = pd.DataFrame(artifact_inventory)
 inv_df["size_kb"] = inv_df["bytes"] / 1024.0
-print("=== INVENTARIS ARTEFAK 04_comparison ===")
+print("=== 04_comparison ARTIFACT INVENTORY ===")
 print(inv_df[["file", "size_kb"]].to_string(index=False, float_format=lambda x: f"{x:.1f} KB"))
-print(f"\nSELESAI: {len(expected_pngs)} grafik PNG, {len(csv_paths)} CSV, dan comparison_summary.json tersimpan di {OUT_DIR}")
+print(f"\nDONE: {len(expected_pngs)} PNG figures, {len(csv_paths)} CSV tables, and comparison_summary.json saved to {OUT_DIR}")
