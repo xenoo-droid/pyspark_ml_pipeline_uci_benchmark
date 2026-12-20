@@ -1,0 +1,2 @@
+{"key": "{\"layers\": [54, 128, 64, 7], \"maxIter\": 200}", "params": {"layers": [54, 128, 64, 7], "maxIter": 200}, "cv_score": 0.6432676635361909, "cv_std": null, "fit_seconds": 1263.384, "timestamp": "2026-12-19T17:55:35.049127+00:00"}
+{"key": "{\"layers\": [54, 128, 64, 7], \"maxIter\": 100}", "params": {"layers": [54, 128, 64, 7], "maxIter": 100}, "cv_score": 0.5176029007908833, "cv_std": null, "fit_seconds": 652.934, "timestamp": "2026-12-19T18:06:27.984081+00:00"}

@@ -1,0 +1,187 @@
+{
+  "schema_version": 1,
+  "model": "mlp",
+  "owner": "Fahmi Dzulqarnaini",
+  "env": {
+    "python": "3.13.18",
+    "java": "openjdk version \"21.0.12.1\" 2026-08-18",
+    "cores": 4,
+    "ram_gb": 30.0,
+    "platform": "kaggle",
+    "spark_version": "4.0.4",
+    "driver_memory": "18g",
+    "default_parallelism": 4,
+    "shuffle_partitions": "8"
+  },
+  "size_runs": [
+    {
+      "n_train": 23244,
+      "n_val": 92961,
+      "params": {
+        "layers": [
+          54,
+          64,
+          7
+        ],
+        "maxIter": 100,
+        "blockSize": 128,
+        "stepSize": 0.03,
+        "solver": "l-bfgs"
+      },
+      "fit_seconds": 48.274,
+      "eval_seconds": null,
+      "total_iterations": 100,
+      "hit_max_iter": true,
+      "objective_final": 0.5437989894635995,
+      "train_macro_f1": 0.609861,
+      "val_macro_f1": 0.58602,
+      "val_accuracy": 0.756081,
+      "val_weighted_f1": 0.75121,
+      "val_balanced_accuracy": 0.563026,
+      "status": "ok",
+      "frac": 0.05
+    },
+    {
+      "n_train": 92965,
+      "n_val": 92961,
+      "params": {
+        "layers": [
+          54,
+          64,
+          7
+        ],
+        "maxIter": 100,
+        "blockSize": 128,
+        "stepSize": 0.03,
+        "solver": "l-bfgs"
+      },
+      "fit_seconds": 139.51,
+      "eval_seconds": 2.688,
+      "total_iterations": 100,
+      "hit_max_iter": true,
+      "objective_final": 0.5460334463514379,
+      "train_macro_f1": 0.617769,
+      "val_macro_f1": 0.60867,
+      "val_accuracy": 0.764826,
+      "val_weighted_f1": 0.759074,
+      "val_balanced_accuracy": 0.58208,
+      "status": "ok",
+      "frac": 0.2
+    },
+    {
+      "n_train": 232409,
+      "n_val": 92961,
+      "params": {
+        "layers": [
+          54,
+          64,
+          7
+        ],
+        "maxIter": 100,
+        "blockSize": 128,
+        "stepSize": 0.03,
+        "solver": "l-bfgs"
+      },
+      "fit_seconds": 295.535,
+      "eval_seconds": null,
+      "total_iterations": 100,
+      "hit_max_iter": true,
+      "objective_final": 0.5415233026485862,
+      "train_macro_f1": 0.612379,
+      "val_macro_f1": 0.612171,
+      "val_accuracy": 0.768484,
+      "val_weighted_f1": 0.762728,
+      "val_balanced_accuracy": 0.582053,
+      "status": "ok",
+      "frac": 0.5
+    },
+    {
+      "n_train": 371854,
+      "n_val": 92961,
+      "params": {
+        "layers": [
+          54,
+          64,
+          7
+        ],
+        "maxIter": 100,
+        "blockSize": 128,
+        "stepSize": 0.03,
+        "solver": "l-bfgs"
+      },
+      "fit_seconds": 397.31,
+      "eval_seconds": null,
+      "total_iterations": 100,
+      "hit_max_iter": true,
+      "objective_final": 0.5508654103687213,
+      "train_macro_f1": 0.613499,
+      "val_macro_f1": 0.60965,
+      "val_accuracy": 0.762836,
+      "val_weighted_f1": 0.758167,
+      "val_balanced_accuracy": 0.57663,
+      "status": "ok",
+      "frac": 0.8
+    }
+  ],
+  "corner_runs": [
+    {
+      "n_train": 92965,
+      "n_val": 92961,
+      "params": {
+        "layers": [
+          54,
+          64,
+          7
+        ],
+        "maxIter": 100,
+        "blockSize": 128,
+        "stepSize": 0.03,
+        "solver": "l-bfgs"
+      },
+      "fit_seconds": 134.14,
+      "eval_seconds": null,
+      "total_iterations": 100,
+      "hit_max_iter": true,
+      "objective_final": 0.5458223792483732,
+      "train_macro_f1": 0.619039,
+      "val_macro_f1": 0.608328,
+      "val_accuracy": 0.764848,
+      "val_weighted_f1": 0.759115,
+      "val_balanced_accuracy": 0.582272,
+      "status": "ok",
+      "name": "small_h64",
+      "frac": 0.2
+    },
+    {
+      "n_train": 92965,
+      "n_val": 92961,
+      "params": {
+        "layers": [
+          54,
+          128,
+          64,
+          7
+        ],
+        "maxIter": 200,
+        "blockSize": 128,
+        "stepSize": 0.03,
+        "solver": "l-bfgs"
+      },
+      "fit_seconds": 736.013,
+      "eval_seconds": null,
+      "total_iterations": 200,
+      "hit_max_iter": true,
+      "objective_final": 0.4734953894462994,
+      "train_macro_f1": 0.651043,
+      "val_macro_f1": 0.63892,
+      "val_accuracy": 0.796614,
+      "val_weighted_f1": 0.791169,
+      "val_balanced_accuracy": 0.601052,
+      "status": "ok",
+      "name": "big_h128_h64",
+      "frac": 0.2
+    }
+  ],
+  "timestamp": "2026-12-19T17:34:28.591891+00:00",
+  "quick_mode": false
+}
