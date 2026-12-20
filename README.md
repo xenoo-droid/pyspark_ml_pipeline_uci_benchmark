@@ -9,6 +9,8 @@
 ![Runtime](https://img.shields.io/badge/Runtime-Kaggle%20CPU%20(4%20Cores%2C%2030%20GB)-20BEFF?logo=kaggle&logoColor=white)
 ![Dataset](https://img.shields.io/badge/Dataset-UCI%20Covertype%20(581%2C012%20rows)-4B5563)
 ![Validation](https://img.shields.io/badge/Validation-Stratified%203--Fold%20CV-16A34A)
+![CI](https://github.com/xenoo-droid/Final-Project_IPSD/actions/workflows/ci.yml/badge.svg)
+![License](https://img.shields.io/badge/License-MIT-0F766E)
 
 | Best Configuration | Test Macro F1 | Test Accuracy | Test Weighted F1 | Test Balanced Accuracy | Final Fit Time |
 |:---:|:---:|:---:|:---:|:---:|:---:|
@@ -235,6 +237,7 @@ Rather than duplicating boilerplate across five monolithic notebooks, the codeba
 - **Standalone notebook compiler (`tools/build_notebooks.py`)**: parses clean cell-marked Python sources in `notebooks_src/*.py`, injects only the required `common/` modules into cell `## 0. Helper bersama`, strips title comments and internal imports, and outputs self-contained `.ipynb` files to `notebooks/` ready for Kaggle.
 - **Automated verifier (`tools/verify_notebooks.py`)**: enforces `ast.parse`, cross-cell `pyflakes` `UndefinedName` checks, sequential numbered Markdown headings, zero docstrings, title-only comments in `.py` framework files, and zero comment tokens (`tokenize.COMMENT == 0`) inside notebook code cells.
 - **Tamper-evident metric storage (`common/results_io.py`)**: recomputes accuracy, macro F1, weighted F1, balanced accuracy, and per-class F1 directly from raw 7x7 integer confusion matrices on both save and load (`tol <= 1e-9`).
+- **Automated contract testing and CI (`tests/test_pipeline_contracts.py`, `.github/workflows/ci.yml`)**: runs static verification plus six unit and artifact contract tests on every push and pull request (schema invariants, zero-division metric guards, tampered-metric rejection, split parity across all six Kaggle JSONs, notebook-to-source sync, and zero student-ID leakage).
 
 ## Quickstart
 
@@ -251,15 +254,21 @@ Always upload compiled `.ipynb` files from `notebooks/`, never raw scripts from 
 No Spark installation is needed to audit code hygiene or regenerate `04_comparison` from the checked-in JSON artifacts:
 
 ```bash
+pip install -r requirements.txt
 python tools/build_notebooks.py 04_comparison
 python tools/verify_notebooks.py
+python -m unittest discover -s tests -v
 jupyter nbconvert --to notebook --execute --inplace notebooks/04_comparison.ipynb
 ```
+
+If `pytest` is installed, `pytest -v` executes the same contract suite.
 
 ## Repository Structure
 
 ```text
 pyspark_ml_pipeline_uci_benchmark/
+├── .github/workflows/
+│   └── ci.yml                  # Automated verification & contract test workflow
 ├── common/                     # Shared helper modules (lazy PySpark imports)
 │   ├── schema.py
 │   ├── spark_env.py
@@ -270,6 +279,8 @@ pyspark_ml_pipeline_uci_benchmark/
 ├── tools/
 │   ├── build_notebooks.py      # Compiles notebooks_src/*.py + common/ -> notebooks/*.ipynb
 │   └── verify_notebooks.py     # AST, pyflakes, heading & comment hygiene verifier
+├── tests/
+│   └── test_pipeline_contracts.py
 ├── notebooks_src/              # Clean Python sources with cell markers
 ├── notebooks/                  # Standalone executed notebooks (Kaggle CPU outputs preserved)
 │   ├── 00_shared.ipynb
@@ -287,6 +298,8 @@ pyspark_ml_pipeline_uci_benchmark/
 │   ├── DECISIONS.md            # Locked experimental design decisions
 │   ├── FRAMEWORK.md            # Module architecture and build workflow
 │   └── GUIDE.md                # Team execution & Kaggle troubleshooting guide
+├── LICENSE                     # MIT License
+├── requirements.txt            # Local build, verification, test & comparison deps
 └── README.md
 ```
 

@@ -6,6 +6,8 @@ This document describes the modular codebase architecture behind the standalone 
 
 ```text
 pyspark_ml_pipeline_uci_benchmark/
+├── .github/workflows/
+│   └── ci.yml
 ├── common/
 │   ├── __init__.py
 │   ├── schema.py
@@ -17,6 +19,8 @@ pyspark_ml_pipeline_uci_benchmark/
 ├── tools/
 │   ├── build_notebooks.py
 │   └── verify_notebooks.py
+├── tests/
+│   └── test_pipeline_contracts.py
 ├── notebooks_src/
 │   ├── 00_shared.py
 │   ├── 01_LR.py
@@ -39,6 +43,8 @@ pyspark_ml_pipeline_uci_benchmark/
 │   ├── DECISIONS.md
 │   ├── FRAMEWORK.md
 │   └── GUIDE.md
+├── LICENSE
+├── requirements.txt
 └── README.md
 ```
 
@@ -61,6 +67,7 @@ All PySpark imports sit lazily inside functions so every helper module can be im
 
 - `tools/build_notebooks.py`: parses cell-marked scripts from `notebooks_src/<name>.py`, injects the selected `common/` modules into cell `## 0. Helper bersama`, strips title `#` comments and internal `common.` imports while deduplicating top-level imports, and writes standalone `.ipynb` files to `notebooks/`.
 - `tools/verify_notebooks.py`: audits every `common/*.py`, `tools/*.py`, and `notebooks/*.ipynb` file for syntax errors, undefined cross-cell names, docstring violations, comment rules, and sequential numbered Markdown headings.
+- `tests/test_pipeline_contracts.py`: runs six `unittest`/`pytest`-compatible contract checks without Spark/Java (schema constants, zero-division metric guards, tampered-metric rejection, split/runtime parity across all six Kaggle JSONs, notebook-to-source sync, and zero student-ID leakage), executed automatically in GitHub Actions via `.github/workflows/ci.yml`.
 
 ## 4. Comment and Code Hygiene Rules
 

@@ -1,0 +1,12 @@
+# Core dependencies for notebook compilation, static verification, unit tests, and 04_comparison
+nbformat>=5.10
+pyflakes>=3.2
+numpy>=1.26
+pandas>=2.2
+matplotlib>=3.8
+nbconvert>=7.16
+ipykernel>=6.29
+pytest>=8.0
+
+# Optional local Spark runtime (official benchmark runs execute on Kaggle CPU with Spark 4.0.4)
+# pyspark>=3.5,<4.1
