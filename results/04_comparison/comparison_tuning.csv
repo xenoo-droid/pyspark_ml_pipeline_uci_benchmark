@@ -1,0 +1,4 @@
+model,owner,subsample_frac,k_folds,n_completed,n_candidates,stopped_early,best_cv_score,total_wall_seconds,mean_candidate_seconds,max_candidate_seconds,best_params,final_hit_max_iter,imbalance_strategy
+LR,Haryo Seno Raihan Maulana Luqman,1.0,3,13,13,False,0.5343197003634425,2427.67,186.74307692307696,310.418,"{""elasticNetParam"": 0.0, ""maxIter"": 300, ""regParam"": 0.0}",True (300 iter),weightCol (class_weight)
+MLP,Fahmi Dzulqarnaini,0.1,3,2,4,True,0.6432676635361909,1916.32,958.159,1263.384,"{""layers"": [54, 128, 64, 7], ""maxIter"": 200}",True (200 iter),partial_resampling (464815 -> 503823)
+RF,Muhammad Hafizh Basita Sutanto,0.2,3,4,12,True,0.8044626583570486,2525.78,631.44425,1172.061,"{""featureSubsetStrategy"": ""onethird"", ""maxBins"": 64, ""maxDepth"": 20, ""numTrees"": 100}",N/A (tree),weightCol (class_weight)

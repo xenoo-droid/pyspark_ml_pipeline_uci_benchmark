@@ -1,0 +1,1349 @@
+{
+  "schema_version": 1,
+  "generated_at": "2026-12-20T09:24:38.136571+00:00",
+  "execution_env": {
+    "python": "3.14.3",
+    "java": "java version \"25.0.2\" 2026-01-20 LTS",
+    "cores": 12,
+    "ram_gb": 7.7,
+    "platform": "win32"
+  },
+  "dataset": {
+    "name": "UCI Covertype (id 31)",
+    "n_rows": 581012,
+    "n_train": 464815,
+    "n_test": 116197,
+    "class_imbalance_ratio": 103.1,
+    "seed": 42
+  },
+  "validation_checks": {
+    "all_model_jsons_validated": true,
+    "n_model_jsons": 6,
+    "uniform_test_counts": [
+      42508,
+      56488,
+      7209,
+      542,
+      1931,
+      3469,
+      4050
+    ],
+    "uniform_train_counts": [
+      169332,
+      226813,
+      28545,
+      2205,
+      7562,
+      13898,
+      16460
+    ],
+    "platforms": [
+      "kaggle"
+    ],
+    "spark_versions": [
+      "4.0.4"
+    ]
+  },
+  "overall_metrics": [
+    {
+      "model": "lr",
+      "model_label": "Logistic Regression",
+      "condition": "baseline",
+      "tag": "LR Base",
+      "owner": "Haryo Seno Raihan Maulana Luqman",
+      "test_accuracy": 0.7240892622012617,
+      "test_macro_f1": 0.5333110290391704,
+      "test_weighted_f1": 0.7142080285181927,
+      "test_balanced_accuracy": 0.5133985410007559,
+      "train_accuracy": 0.7249658466271527,
+      "train_macro_f1": 0.5346591045808305,
+      "train_balanced_accuracy": 0.5135737733437716,
+      "overfit_gap_macro_f1": 0.0013480755416601653,
+      "overfit_gap_accuracy": 0.0008765844258910027,
+      "best_cv_score": 0.5343197003634425,
+      "tuning_wall_seconds": 2427.67,
+      "fit_seconds": 47.195,
+      "imbalance_method": "none (baseline)"
+    },
+    {
+      "model": "lr",
+      "model_label": "Logistic Regression",
+      "condition": "imbalance",
+      "tag": "LR Imb",
+      "owner": "Haryo Seno Raihan Maulana Luqman",
+      "test_accuracy": 0.5979242149108841,
+      "test_macro_f1": 0.5040472588296069,
+      "test_weighted_f1": 0.627147866787733,
+      "test_balanced_accuracy": 0.7086996553664099,
+      "train_accuracy": 0.5973193636177834,
+      "train_macro_f1": 0.5035504055839574,
+      "train_balanced_accuracy": 0.7068119020883696,
+      "overfit_gap_macro_f1": -0.00049685324564952,
+      "overfit_gap_accuracy": -0.0006048512931007277,
+      "best_cv_score": 0.5343197003634425,
+      "tuning_wall_seconds": 2427.67,
+      "fit_seconds": 47.732,
+      "imbalance_method": "weightCol (class_weight)"
+    },
+    {
+      "model": "mlp",
+      "model_label": "Multilayer Perceptron",
+      "condition": "baseline",
+      "tag": "MLP Base",
+      "owner": "Fahmi Dzulqarnaini",
+      "test_accuracy": 0.7981359243353959,
+      "test_macro_f1": 0.642870307734728,
+      "test_weighted_f1": 0.7925738163431663,
+      "test_balanced_accuracy": 0.6081888182581939,
+      "train_accuracy": 0.7985198412271549,
+      "train_macro_f1": 0.6446358357679113,
+      "train_balanced_accuracy": 0.6081475552206063,
+      "overfit_gap_macro_f1": 0.0017655280331833056,
+      "overfit_gap_accuracy": 0.00038391689175898414,
+      "best_cv_score": 0.6432676635361909,
+      "tuning_wall_seconds": 1916.32,
+      "fit_seconds": 3281.154,
+      "imbalance_method": "none (baseline)"
+    },
+    {
+      "model": "mlp",
+      "model_label": "Multilayer Perceptron",
+      "condition": "imbalance",
+      "tag": "MLP Imb",
+      "owner": "Fahmi Dzulqarnaini",
+      "test_accuracy": 0.7957606478652633,
+      "test_macro_f1": 0.6930299707249431,
+      "test_weighted_f1": 0.7967043855234283,
+      "test_balanced_accuracy": 0.7288909213400572,
+      "train_accuracy": 0.7978744231576004,
+      "train_macro_f1": 0.6950769818812476,
+      "train_balanced_accuracy": 0.7316023380325359,
+      "overfit_gap_macro_f1": 0.002047011156304457,
+      "overfit_gap_accuracy": 0.002113775292337028,
+      "best_cv_score": 0.6432676635361909,
+      "tuning_wall_seconds": 1916.32,
+      "fit_seconds": 3020.943,
+      "imbalance_method": "partial_resampling (464815 -> 503823)"
+    },
+    {
+      "model": "rf",
+      "model_label": "Random Forest",
+      "condition": "baseline",
+      "tag": "RF Base",
+      "owner": "Muhammad Hafizh Basita Sutanto",
+      "test_accuracy": 0.9165296866528396,
+      "test_macro_f1": 0.8722151298674323,
+      "test_weighted_f1": 0.915238033202158,
+      "test_balanced_accuracy": 0.8379789221481879,
+      "train_accuracy": 0.944218667641965,
+      "train_macro_f1": 0.9297911876546954,
+      "train_balanced_accuracy": 0.8986272577815008,
+      "overfit_gap_macro_f1": 0.057576057787263046,
+      "overfit_gap_accuracy": 0.027688980989125422,
+      "best_cv_score": 0.8044626583570486,
+      "tuning_wall_seconds": 2525.78,
+      "fit_seconds": 905.256,
+      "imbalance_method": "none (baseline)"
+    },
+    {
+      "model": "rf",
+      "model_label": "Random Forest",
+      "condition": "imbalance",
+      "tag": "RF Imb",
+      "owner": "Muhammad Hafizh Basita Sutanto",
+      "test_accuracy": 0.9157637460519634,
+      "test_macro_f1": 0.8749419666422139,
+      "test_weighted_f1": 0.9183657700720244,
+      "test_balanced_accuracy": 0.9332658163106325,
+      "train_accuracy": 0.9438012972903198,
+      "train_macro_f1": 0.9189478556950369,
+      "train_balanced_accuracy": 0.9778721581104592,
+      "overfit_gap_macro_f1": 0.04400588905282299,
+      "overfit_gap_accuracy": 0.028037551238356384,
+      "best_cv_score": 0.8044626583570486,
+      "tuning_wall_seconds": 2525.78,
+      "fit_seconds": 957.475,
+      "imbalance_method": "weightCol (class_weight)"
+    }
+  ],
+  "imbalance_deltas": [
+    {
+      "model": "LR",
+      "model_label": "Logistic Regression",
+      "delta_macro_f1": -0.0292637702095635,
+      "delta_accuracy": -0.12616504729037759,
+      "delta_weighted_f1": -0.0870601617304596,
+      "delta_balanced_accuracy": 0.195301114365654,
+      "delta_fit_seconds": 0.536999999999999
+    },
+    {
+      "model": "MLP",
+      "model_label": "Multilayer Perceptron",
+      "delta_macro_f1": 0.050159662990215126,
+      "delta_accuracy": -0.0023752764701325813,
+      "delta_weighted_f1": 0.004130569180262,
+      "delta_balanced_accuracy": 0.12070210308186324,
+      "delta_fit_seconds": -260.2109999999998
+    },
+    {
+      "model": "RF",
+      "model_label": "Random Forest",
+      "delta_macro_f1": 0.0027268367747815825,
+      "delta_accuracy": -0.0007659406008762026,
+      "delta_weighted_f1": 0.0031277368698663377,
+      "delta_balanced_accuracy": 0.09528689416244462,
+      "delta_fit_seconds": 52.21900000000005
+    }
+  ],
+  "per_class_test_f1": [
+    {
+      "class_id": 0,
+      "class_name": "Spruce/Fir",
+      "support_test": 42508,
+      "LR Base": 0.7029221748528165,
+      "LR Imb": 0.6699336224868803,
+      "MLP Base": 0.7910025396057564,
+      "MLP Imb": 0.7941387731647752,
+      "RF Base": 0.9107678118515101,
+      "RF Imb": 0.9210130242590157
+    },
+    {
+      "class_id": 1,
+      "class_name": "Lodgepole Pine",
+      "support_test": 56488,
+      "LR Base": 0.7732259053589071,
+      "LR Imb": 0.6295590318080653,
+      "MLP Base": 0.8360608328796951,
+      "MLP Imb": 0.832703122395445,
+      "RF Base": 0.9258031442241969,
+      "RF Imb": 0.9245569071941667
+    },
+    {
+      "class_id": 2,
+      "class_name": "Ponderosa Pine",
+      "support_test": 7209,
+      "LR Base": 0.7408733456940093,
+      "LR Imb": 0.6225937571899686,
+      "MLP Base": 0.7789677419354838,
+      "MLP Imb": 0.7357278434808001,
+      "RF Base": 0.9368669349243791,
+      "RF Imb": 0.9387474191328287
+    },
+    {
+      "class_id": 3,
+      "class_name": "Cottonwood/Willow",
+      "support_test": 542,
+      "LR Base": 0.5200433369447454,
+      "LR Imb": 0.4287003610108303,
+      "MLP Base": 0.5274043433298863,
+      "MLP Imb": 0.6142372881355932,
+      "RF Base": 0.863984674329502,
+      "RF Imb": 0.8930817610062894
+    },
+    {
+      "class_id": 4,
+      "class_name": "Aspen",
+      "support_test": 1931,
+      "LR Base": 0.01111111111111111,
+      "LR Imb": 0.18773142433966922,
+      "MLP Base": 0.3545176110260337,
+      "MLP Imb": 0.5346485819975338,
+      "RF Base": 0.6496129249410973,
+      "RF Imb": 0.6222984562607203
+    },
+    {
+      "class_id": 5,
+      "class_name": "Douglas-fir",
+      "support_test": 3469,
+      "LR Base": 0.34853844721653326,
+      "LR Imb": 0.44621824199357535,
+      "MLP Base": 0.4334061135371179,
+      "MLP Imb": 0.5430550111067556,
+      "RF Base": 0.8694209891435465,
+      "RF Imb": 0.8767869298842751
+    },
+    {
+      "class_id": 6,
+      "class_name": "Krummholz",
+      "support_test": 4050,
+      "LR Base": 0.6364628820960698,
+      "LR Imb": 0.5435943729782592,
+      "MLP Base": 0.778732971829123,
+      "MLP Imb": 0.7966991747936985,
+      "RF Base": 0.9490494296577947,
+      "RF Imb": 0.9481092687582011
+    }
+  ],
+  "minority_class_deltas": [
+    {
+      "class": "3: Cottonwood/Willow",
+      "support": 542,
+      "LR_dRecall": 0.43357933579335795,
+      "LR_dPrec": -0.3461697664136069,
+      "LR_dF1": -0.09134297593391505,
+      "MLP_dRecall": 0.36531365313653136,
+      "MLP_dPrec": -0.11446945337620579,
+      "MLP_dF1": 0.08683294480570691,
+      "RF_dRecall": 0.08487084870848705,
+      "RF_dPrec": -0.028003572400415844,
+      "RF_dF1": 0.029097086676787454
+    },
+    {
+      "class": "4: Aspen",
+      "support": 1931,
+      "LR_dRecall": 0.7819782496116002,
+      "LR_dPrec": -0.11792495320835543,
+      "LR_dF1": 0.17662031322855812,
+      "MLP_dRecall": 0.3215950284826515,
+      "MLP_dPrec": -0.16952471025494242,
+      "MLP_dF1": 0.18013097097150016,
+      "RF_dRecall": 0.43966856551009836,
+      "RF_dPrec": -0.4626371160258055,
+      "RF_dF1": -0.027314468680377013
+    },
+    {
+      "class": "5: Douglas-fir",
+      "support": 3469,
+      "LR_dRecall": 0.39089074661285667,
+      "LR_dPrec": -0.1552528944747662,
+      "LR_dF1": 0.09767979477704208,
+      "MLP_dRecall": 0.25569328336696456,
+      "MLP_dPrec": -0.09091391454371717,
+      "MLP_dF1": 0.1096488975696377,
+      "RF_dRecall": 0.09714615162871143,
+      "RF_dPrec": -0.08072309243846632,
+      "RF_dF1": 0.007365940740728605
+    },
+    {
+      "class": "6: Krummholz",
+      "support": 4050,
+      "LR_dRecall": 0.3162962962962963,
+      "LR_dPrec": -0.3205189924245229,
+      "LR_dF1": -0.09286850911781064,
+      "MLP_dRecall": 0.059753086419753076,
+      "MLP_dPrec": -0.031516666248239344,
+      "MLP_dF1": 0.017966202964575406,
+      "RF_dRecall": 0.05679012345679013,
+      "RF_dPrec": -0.057852527117470576,
+      "RF_dF1": -0.0009401608995935895
+    }
+  ],
+  "top_confused_pairs": {
+    "LR Base": [
+      {
+        "model": "LR",
+        "condition": "baseline",
+        "tag": "LR Base",
+        "true_id": 0,
+        "true_name": "Spruce/Fir",
+        "pred_id": 1,
+        "pred_name": "Lodgepole Pine",
+        "count": 12142,
+        "pct_of_true_class": 28.564035005175498,
+        "pct_of_model_errors": 37.872738615096694,
+        "rank": 1
+      },
+      {
+        "model": "LR",
+        "condition": "baseline",
+        "tag": "LR Base",
+        "true_id": 1,
+        "true_name": "Lodgepole Pine",
+        "pred_id": 0,
+        "pred_name": "Spruce/Fir",
+        "count": 10106,
+        "pct_of_true_class": 17.890525421328423,
+        "pct_of_model_errors": 31.522145976294446,
+        "rank": 2
+      },
+      {
+        "model": "LR",
+        "condition": "baseline",
+        "tag": "LR Base",
+        "true_id": 4,
+        "true_name": "Aspen",
+        "pred_id": 1,
+        "pred_name": "Lodgepole Pine",
+        "count": 1848,
+        "pct_of_true_class": 95.70170895908856,
+        "pct_of_model_errors": 5.764192139737991,
+        "rank": 3
+      },
+      {
+        "model": "LR",
+        "condition": "baseline",
+        "tag": "LR Base",
+        "true_id": 5,
+        "true_name": "Douglas-fir",
+        "pred_id": 2,
+        "pred_name": "Ponderosa Pine",
+        "count": 1692,
+        "pct_of_true_class": 48.77486307293168,
+        "pct_of_model_errors": 5.277604491578291,
+        "rank": 4
+      },
+      {
+        "model": "LR",
+        "condition": "baseline",
+        "tag": "LR Base",
+        "true_id": 6,
+        "true_name": "Krummholz",
+        "pred_id": 0,
+        "pred_name": "Spruce/Fir",
+        "count": 1683,
+        "pct_of_true_class": 41.55555555555556,
+        "pct_of_model_errors": 5.249532127261385,
+        "rank": 5
+      }
+    ],
+    "LR Imb": [
+      {
+        "model": "LR",
+        "condition": "imbalance",
+        "tag": "LR Imb",
+        "true_id": 1,
+        "true_name": "Lodgepole Pine",
+        "pred_id": 0,
+        "pred_name": "Spruce/Fir",
+        "count": 12562,
+        "pct_of_true_class": 22.238351508284946,
+        "pct_of_model_errors": 26.887842465753426,
+        "rank": 1
+      },
+      {
+        "model": "LR",
+        "condition": "imbalance",
+        "tag": "LR Imb",
+        "true_id": 1,
+        "true_name": "Lodgepole Pine",
+        "pred_id": 4,
+        "pred_name": "Aspen",
+        "count": 10642,
+        "pct_of_true_class": 18.8393995184818,
+        "pct_of_model_errors": 22.778253424657535,
+        "rank": 2
+      },
+      {
+        "model": "LR",
+        "condition": "imbalance",
+        "tag": "LR Imb",
+        "true_id": 0,
+        "true_name": "Spruce/Fir",
+        "pred_id": 1,
+        "pred_name": "Lodgepole Pine",
+        "count": 7528,
+        "pct_of_true_class": 17.709607603274677,
+        "pct_of_model_errors": 16.113013698630137,
+        "rank": 3
+      },
+      {
+        "model": "LR",
+        "condition": "imbalance",
+        "tag": "LR Imb",
+        "true_id": 0,
+        "true_name": "Spruce/Fir",
+        "pred_id": 6,
+        "pred_name": "Krummholz",
+        "count": 5087,
+        "pct_of_true_class": 11.967159122988615,
+        "pct_of_model_errors": 10.888270547945206,
+        "rank": 4
+      },
+      {
+        "model": "LR",
+        "condition": "imbalance",
+        "tag": "LR Imb",
+        "true_id": 1,
+        "true_name": "Lodgepole Pine",
+        "pred_id": 5,
+        "pred_name": "Douglas-fir",
+        "count": 2265,
+        "pct_of_true_class": 4.009701175470896,
+        "pct_of_model_errors": 4.848030821917808,
+        "rank": 5
+      }
+    ],
+    "MLP Base": [
+      {
+        "model": "MLP",
+        "condition": "baseline",
+        "tag": "MLP Base",
+        "true_id": 0,
+        "true_name": "Spruce/Fir",
+        "pred_id": 1,
+        "pred_name": "Lodgepole Pine",
+        "count": 9232,
+        "pct_of_true_class": 21.718264797214644,
+        "pct_of_model_errors": 39.35879945429741,
+        "rank": 1
+      },
+      {
+        "model": "MLP",
+        "condition": "baseline",
+        "tag": "MLP Base",
+        "true_id": 1,
+        "true_name": "Lodgepole Pine",
+        "pred_id": 0,
+        "pred_name": "Spruce/Fir",
+        "count": 6326,
+        "pct_of_true_class": 11.198838691403484,
+        "pct_of_model_errors": 26.969645293315143,
+        "rank": 2
+      },
+      {
+        "model": "MLP",
+        "condition": "baseline",
+        "tag": "MLP Base",
+        "true_id": 5,
+        "true_name": "Douglas-fir",
+        "pred_id": 2,
+        "pred_name": "Ponderosa Pine",
+        "count": 1466,
+        "pct_of_true_class": 42.260017296050734,
+        "pct_of_model_errors": 6.25,
+        "rank": 3
+      },
+      {
+        "model": "MLP",
+        "condition": "baseline",
+        "tag": "MLP Base",
+        "true_id": 4,
+        "true_name": "Aspen",
+        "pred_id": 1,
+        "pred_name": "Lodgepole Pine",
+        "count": 1296,
+        "pct_of_true_class": 67.11548420507509,
+        "pct_of_model_errors": 5.525238744884038,
+        "rank": 4
+      },
+      {
+        "model": "MLP",
+        "condition": "baseline",
+        "tag": "MLP Base",
+        "true_id": 6,
+        "true_name": "Krummholz",
+        "pred_id": 0,
+        "pred_name": "Spruce/Fir",
+        "count": 1031,
+        "pct_of_true_class": 25.45679012345679,
+        "pct_of_model_errors": 4.395463847203274,
+        "rank": 5
+      }
+    ],
+    "MLP Imb": [
+      {
+        "model": "MLP",
+        "condition": "imbalance",
+        "tag": "MLP Imb",
+        "true_id": 0,
+        "true_name": "Spruce/Fir",
+        "pred_id": 1,
+        "pred_name": "Lodgepole Pine",
+        "count": 8444,
+        "pct_of_true_class": 19.864496094852736,
+        "pct_of_model_errors": 35.58065059834822,
+        "rank": 1
+      },
+      {
+        "model": "MLP",
+        "condition": "imbalance",
+        "tag": "MLP Imb",
+        "true_id": 1,
+        "true_name": "Lodgepole Pine",
+        "pred_id": 0,
+        "pred_name": "Spruce/Fir",
+        "count": 6972,
+        "pct_of_true_class": 12.342444412972666,
+        "pct_of_model_errors": 29.378054946907127,
+        "rank": 2
+      },
+      {
+        "model": "MLP",
+        "condition": "imbalance",
+        "tag": "MLP Imb",
+        "true_id": 2,
+        "true_name": "Ponderosa Pine",
+        "pred_id": 5,
+        "pred_name": "Douglas-fir",
+        "count": 1319,
+        "pct_of_true_class": 18.296573727285338,
+        "pct_of_model_errors": 5.557896511039946,
+        "rank": 3
+      },
+      {
+        "model": "MLP",
+        "condition": "imbalance",
+        "tag": "MLP Imb",
+        "true_id": 5,
+        "true_name": "Douglas-fir",
+        "pred_id": 2,
+        "pred_name": "Ponderosa Pine",
+        "count": 907,
+        "pct_of_true_class": 26.145863361199197,
+        "pct_of_model_errors": 3.821843923815945,
+        "rank": 4
+      },
+      {
+        "model": "MLP",
+        "condition": "imbalance",
+        "tag": "MLP Imb",
+        "true_id": 1,
+        "true_name": "Lodgepole Pine",
+        "pred_id": 4,
+        "pred_name": "Aspen",
+        "count": 834,
+        "pct_of_true_class": 1.4764197705707407,
+        "pct_of_model_errors": 3.5142423731670323,
+        "rank": 5
+      }
+    ],
+    "RF Base": [
+      {
+        "model": "RF",
+        "condition": "baseline",
+        "tag": "RF Base",
+        "true_id": 0,
+        "true_name": "Spruce/Fir",
+        "pred_id": 1,
+        "pred_name": "Lodgepole Pine",
+        "count": 4879,
+        "pct_of_true_class": 11.477839465512375,
+        "pct_of_model_errors": 50.30415506753273,
+        "rank": 1
+      },
+      {
+        "model": "RF",
+        "condition": "baseline",
+        "tag": "RF Base",
+        "true_id": 1,
+        "true_name": "Lodgepole Pine",
+        "pred_id": 0,
+        "pred_name": "Spruce/Fir",
+        "count": 2055,
+        "pct_of_true_class": 3.637940801586178,
+        "pct_of_model_errors": 21.187751314568512,
+        "rank": 2
+      },
+      {
+        "model": "RF",
+        "condition": "baseline",
+        "tag": "RF Base",
+        "true_id": 4,
+        "true_name": "Aspen",
+        "pred_id": 1,
+        "pred_name": "Lodgepole Pine",
+        "count": 921,
+        "pct_of_true_class": 47.6954945624029,
+        "pct_of_model_errors": 9.49582431178472,
+        "rank": 3
+      },
+      {
+        "model": "RF",
+        "condition": "baseline",
+        "tag": "RF Base",
+        "true_id": 5,
+        "true_name": "Douglas-fir",
+        "pred_id": 1,
+        "pred_name": "Lodgepole Pine",
+        "count": 316,
+        "pct_of_true_class": 9.10925338714327,
+        "pct_of_model_errors": 3.2580678420455715,
+        "rank": 4
+      },
+      {
+        "model": "RF",
+        "condition": "baseline",
+        "tag": "RF Base",
+        "true_id": 6,
+        "true_name": "Krummholz",
+        "pred_id": 0,
+        "pred_name": "Spruce/Fir",
+        "count": 291,
+        "pct_of_true_class": 7.185185185185185,
+        "pct_of_model_errors": 3.0003093102381686,
+        "rank": 5
+      }
+    ],
+    "RF Imb": [
+      {
+        "model": "RF",
+        "condition": "imbalance",
+        "tag": "RF Imb",
+        "true_id": 1,
+        "true_name": "Lodgepole Pine",
+        "pred_id": 0,
+        "pred_name": "Spruce/Fir",
+        "count": 2945,
+        "pct_of_true_class": 5.2134966718595095,
+        "pct_of_model_errors": 30.08786268900695,
+        "rank": 1
+      },
+      {
+        "model": "RF",
+        "condition": "imbalance",
+        "tag": "RF Imb",
+        "true_id": 0,
+        "true_name": "Spruce/Fir",
+        "pred_id": 1,
+        "pred_name": "Lodgepole Pine",
+        "count": 2922,
+        "pct_of_true_class": 6.874000188199868,
+        "pct_of_model_errors": 29.85288107887209,
+        "rank": 2
+      },
+      {
+        "model": "RF",
+        "condition": "imbalance",
+        "tag": "RF Imb",
+        "true_id": 1,
+        "true_name": "Lodgepole Pine",
+        "pred_id": 4,
+        "pred_name": "Aspen",
+        "count": 1676,
+        "pct_of_true_class": 2.9670018410989947,
+        "pct_of_model_errors": 17.123007764609728,
+        "rank": 3
+      },
+      {
+        "model": "RF",
+        "condition": "imbalance",
+        "tag": "RF Imb",
+        "true_id": 0,
+        "true_name": "Spruce/Fir",
+        "pred_id": 4,
+        "pred_name": "Aspen",
+        "count": 372,
+        "pct_of_true_class": 0.8751293874094288,
+        "pct_of_model_errors": 3.80057212913772,
+        "rank": 4
+      },
+      {
+        "model": "RF",
+        "condition": "imbalance",
+        "tag": "RF Imb",
+        "true_id": 1,
+        "true_name": "Lodgepole Pine",
+        "pred_id": 5,
+        "pred_name": "Douglas-fir",
+        "count": 332,
+        "pct_of_true_class": 0.5877354482367937,
+        "pct_of_model_errors": 3.3919084593379645,
+        "rank": 5
+      }
+    ]
+  },
+  "tuning_summary": [
+    {
+      "model": "LR",
+      "owner": "Haryo Seno Raihan Maulana Luqman",
+      "subsample_frac": 1.0,
+      "k_folds": 3,
+      "n_completed": 13,
+      "n_candidates": 13,
+      "stopped_early": false,
+      "best_cv_score": 0.5343197003634425,
+      "total_wall_seconds": 2427.67,
+      "mean_candidate_seconds": 186.74307692307696,
+      "max_candidate_seconds": 310.418,
+      "best_params": "{\"elasticNetParam\": 0.0, \"maxIter\": 300, \"regParam\": 0.0}",
+      "final_hit_max_iter": "True (300 iter)",
+      "imbalance_strategy": "weightCol (class_weight)"
+    },
+    {
+      "model": "MLP",
+      "owner": "Fahmi Dzulqarnaini",
+      "subsample_frac": 0.1,
+      "k_folds": 3,
+      "n_completed": 2,
+      "n_candidates": 4,
+      "stopped_early": true,
+      "best_cv_score": 0.6432676635361909,
+      "total_wall_seconds": 1916.32,
+      "mean_candidate_seconds": 958.159,
+      "max_candidate_seconds": 1263.384,
+      "best_params": "{\"layers\": [54, 128, 64, 7], \"maxIter\": 200}",
+      "final_hit_max_iter": "True (200 iter)",
+      "imbalance_strategy": "partial_resampling (464815 -> 503823)"
+    },
+    {
+      "model": "RF",
+      "owner": "Muhammad Hafizh Basita Sutanto",
+      "subsample_frac": 0.2,
+      "k_folds": 3,
+      "n_completed": 4,
+      "n_candidates": 12,
+      "stopped_early": true,
+      "best_cv_score": 0.8044626583570486,
+      "total_wall_seconds": 2525.78,
+      "mean_candidate_seconds": 631.44425,
+      "max_candidate_seconds": 1172.061,
+      "best_params": "{\"featureSubsetStrategy\": \"onethird\", \"maxBins\": 64, \"maxDepth\": 20, \"numTrees\": 100}",
+      "final_hit_max_iter": "N/A (tree)",
+      "imbalance_strategy": "weightCol (class_weight)"
+    }
+  ],
+  "feature_interpretation": {
+    "rf_base_vs_imb_spearman": 0.9442729178578234,
+    "lr_base_vs_imb_spearman": 0.7795311606632361,
+    "rf_vs_lr_all54_spearman": -0.6009148084619782,
+    "rf_vs_lr_numeric10_spearman": 0.24848484848484845,
+    "rf_top15": [
+      {
+        "feature": "Elevation",
+        "feature_group": "numeric",
+        "rf_imp_base": 0.30586498612640994,
+        "rf_imp_imb": 0.30627969176358305,
+        "lr_abs_coef_base": 3.392079081072105,
+        "lr_abs_coef_imb": 4.442236001054503
+      },
+      {
+        "feature": "Horizontal_Distance_To_Roadways",
+        "feature_group": "numeric",
+        "rf_imp_base": 0.109542970610276,
+        "rf_imp_imb": 0.10013694364147402,
+        "lr_abs_coef_base": 0.7395847270998275,
+        "lr_abs_coef_imb": 0.6749857184455628
+      },
+      {
+        "feature": "Horizontal_Distance_To_Fire_Points",
+        "feature_group": "numeric",
+        "rf_imp_base": 0.10244474679554683,
+        "rf_imp_imb": 0.08117569378357002,
+        "lr_abs_coef_base": 0.46823820727615023,
+        "lr_abs_coef_imb": 0.3630647707066287
+      },
+      {
+        "feature": "Horizontal_Distance_To_Hydrology",
+        "feature_group": "numeric",
+        "rf_imp_base": 0.05490832699661549,
+        "rf_imp_imb": 0.06362787849213687,
+        "lr_abs_coef_base": 0.4182725347966044,
+        "lr_abs_coef_imb": 0.3044404383662479
+      },
+      {
+        "feature": "Wilderness_Area4",
+        "feature_group": "binary",
+        "rf_imp_base": 0.04901940141515368,
+        "rf_imp_imb": 0.05439718399739003,
+        "lr_abs_coef_base": 4.386113377602558,
+        "lr_abs_coef_imb": 3.320877519785894
+      },
+      {
+        "feature": "Vertical_Distance_To_Hydrology",
+        "feature_group": "numeric",
+        "rf_imp_base": 0.04286024186755844,
+        "rf_imp_imb": 0.042938078037866194,
+        "lr_abs_coef_base": 0.24633617000272098,
+        "lr_abs_coef_imb": 0.3291181043924258
+      },
+      {
+        "feature": "Hillshade_Noon",
+        "feature_group": "numeric",
+        "rf_imp_base": 0.035014927384096416,
+        "rf_imp_imb": 0.028968476864555438,
+        "lr_abs_coef_base": 0.768756360704452,
+        "lr_abs_coef_imb": 0.8628542014560695
+      },
+      {
+        "feature": "Aspect",
+        "feature_group": "numeric",
+        "rf_imp_base": 0.031366259666687143,
+        "rf_imp_imb": 0.03030835166863049,
+        "lr_abs_coef_base": 0.11987107181965993,
+        "lr_abs_coef_imb": 0.23972216623756845
+      },
+      {
+        "feature": "Hillshade_9am",
+        "feature_group": "numeric",
+        "rf_imp_base": 0.027587603564480596,
+        "rf_imp_imb": 0.04155506725819245,
+        "lr_abs_coef_base": 0.9575144760370977,
+        "lr_abs_coef_imb": 0.9938344256499964
+      },
+      {
+        "feature": "Hillshade_3pm",
+        "feature_group": "numeric",
+        "rf_imp_base": 0.0232531178303242,
+        "rf_imp_imb": 0.02401361622991773,
+        "lr_abs_coef_base": 1.2354323465571593,
+        "lr_abs_coef_imb": 1.3546449453173346
+      },
+      {
+        "feature": "Slope",
+        "feature_group": "numeric",
+        "rf_imp_base": 0.023052940848373532,
+        "rf_imp_imb": 0.020966938778018907,
+        "lr_abs_coef_base": 0.20399055713102263,
+        "lr_abs_coef_imb": 0.20383532880883962
+      },
+      {
+        "feature": "Soil_Type22",
+        "feature_group": "binary",
+        "rf_imp_base": 0.01793853456804639,
+        "rf_imp_imb": 0.004651369796105954,
+        "lr_abs_coef_base": 2.0243255531565416,
+        "lr_abs_coef_imb": 4.143865711484831
+      },
+      {
+        "feature": "Soil_Type4",
+        "feature_group": "binary",
+        "rf_imp_base": 0.01721420883559292,
+        "rf_imp_imb": 0.014920232245890102,
+        "lr_abs_coef_base": 2.4958587117445,
+        "lr_abs_coef_imb": 2.260153732389398
+      },
+      {
+        "feature": "Wilderness_Area1",
+        "feature_group": "binary",
+        "rf_imp_base": 0.016671389053060155,
+        "rf_imp_imb": 0.017361728592976532,
+        "lr_abs_coef_base": 2.086008943316926,
+        "lr_abs_coef_imb": 2.977309013277096
+      },
+      {
+        "feature": "Wilderness_Area3",
+        "feature_group": "binary",
+        "rf_imp_base": 0.016329086039571616,
+        "rf_imp_imb": 0.015511096848079909,
+        "lr_abs_coef_base": 0.9847798076308637,
+        "lr_abs_coef_imb": 2.7105342129105128
+      }
+    ],
+    "lr_top15": [
+      {
+        "feature": "Soil_Type14",
+        "feature_group": "binary",
+        "rf_imp_base": 0.00023739462250242362,
+        "rf_imp_imb": 0.00045565446558642434,
+        "lr_abs_coef_base": 9.189375050080855,
+        "lr_abs_coef_imb": 5.1008744956089345
+      },
+      {
+        "feature": "Soil_Type37",
+        "feature_group": "binary",
+        "rf_imp_base": 0.0004353667903765867,
+        "rf_imp_imb": 0.00031817112833249547,
+        "lr_abs_coef_base": 8.262591658450145,
+        "lr_abs_coef_imb": 6.524619700041513
+      },
+      {
+        "feature": "Soil_Type1",
+        "feature_group": "binary",
+        "rf_imp_base": 0.0004617283747088025,
+        "rf_imp_imb": 0.0016066130467180223,
+        "lr_abs_coef_base": 7.045206783733074,
+        "lr_abs_coef_imb": 4.1980616739709715
+      },
+      {
+        "feature": "Soil_Type5",
+        "feature_group": "binary",
+        "rf_imp_base": 0.0006629039641413891,
+        "rf_imp_imb": 0.001515582519999573,
+        "lr_abs_coef_base": 6.739397401467051,
+        "lr_abs_coef_imb": 4.146536656888245
+      },
+      {
+        "feature": "Soil_Type15",
+        "feature_group": "binary",
+        "rf_imp_base": 0.0,
+        "rf_imp_imb": 0.0,
+        "lr_abs_coef_base": 5.988535638298503,
+        "lr_abs_coef_imb": 5.3720930672908045
+      },
+      {
+        "feature": "Soil_Type3",
+        "feature_group": "binary",
+        "rf_imp_base": 0.0028595593519996415,
+        "rf_imp_imb": 0.019885773328236038,
+        "lr_abs_coef_base": 5.762101853008097,
+        "lr_abs_coef_imb": 2.8994113963238144
+      },
+      {
+        "feature": "Wilderness_Area4",
+        "feature_group": "binary",
+        "rf_imp_base": 0.04901940141515368,
+        "rf_imp_imb": 0.05439718399739003,
+        "lr_abs_coef_base": 4.386113377602558,
+        "lr_abs_coef_imb": 3.320877519785894
+      },
+      {
+        "feature": "Soil_Type6",
+        "feature_group": "binary",
+        "rf_imp_base": 0.0015933837356690525,
+        "rf_imp_imb": 0.0029594403988860317,
+        "lr_abs_coef_base": 4.3758367145211805,
+        "lr_abs_coef_imb": 2.689789955482716
+      },
+      {
+        "feature": "Soil_Type18",
+        "feature_group": "binary",
+        "rf_imp_base": 0.00015479615012088042,
+        "rf_imp_imb": 0.000431435270776643,
+        "lr_abs_coef_base": 4.3315432702657635,
+        "lr_abs_coef_imb": 3.1672435783250124
+      },
+      {
+        "feature": "Soil_Type2",
+        "feature_group": "binary",
+        "rf_imp_base": 0.012686408449595558,
+        "rf_imp_imb": 0.00821492439747041,
+        "lr_abs_coef_base": 4.30287485251176,
+        "lr_abs_coef_imb": 3.3483756337485486
+      },
+      {
+        "feature": "Soil_Type7",
+        "feature_group": "binary",
+        "rf_imp_base": 2.0464469215777798e-07,
+        "rf_imp_imb": 9.73368766678195e-07,
+        "lr_abs_coef_base": 4.046000167152978,
+        "lr_abs_coef_imb": 3.716153633474307
+      },
+      {
+        "feature": "Soil_Type9",
+        "feature_group": "binary",
+        "rf_imp_base": 0.00011353228734208819,
+        "rf_imp_imb": 6.814520172521656e-05,
+        "lr_abs_coef_base": 3.7526699460970887,
+        "lr_abs_coef_imb": 5.125067963746981
+      },
+      {
+        "feature": "Soil_Type26",
+        "feature_group": "binary",
+        "rf_imp_base": 0.00010462336054713419,
+        "rf_imp_imb": 0.0002663613944726833,
+        "lr_abs_coef_base": 3.654876035435085,
+        "lr_abs_coef_imb": 4.766870728196973
+      },
+      {
+        "feature": "Soil_Type20",
+        "feature_group": "binary",
+        "rf_imp_base": 0.0021227909050642955,
+        "rf_imp_imb": 0.0011200722577156144,
+        "lr_abs_coef_base": 3.634791695491137,
+        "lr_abs_coef_imb": 4.340745419779558
+      },
+      {
+        "feature": "Elevation",
+        "feature_group": "numeric",
+        "rf_imp_base": 0.30586498612640994,
+        "rf_imp_imb": 0.30627969176358305,
+        "lr_abs_coef_base": 3.392079081072105,
+        "lr_abs_coef_imb": 4.442236001054503
+      }
+    ],
+    "numeric10_comparison": [
+      {
+        "feature": "Elevation",
+        "rf_imp_base": 0.30586498612640994,
+        "rf_share_pct": 40.46389144614487,
+        "lr_abs_coef_base": 3.392079081072105,
+        "lr_share_pct": 39.6730890642968
+      },
+      {
+        "feature": "Horizontal_Distance_To_Roadways",
+        "rf_imp_base": 0.109542970610276,
+        "rf_share_pct": 14.491802175848068,
+        "lr_abs_coef_base": 0.7395847270998275,
+        "lr_share_pct": 8.650037351001663
+      },
+      {
+        "feature": "Horizontal_Distance_To_Fire_Points",
+        "rf_imp_base": 0.10244474679554683,
+        "rf_share_pct": 13.552754651850218,
+        "lr_abs_coef_base": 0.46823820727615023,
+        "lr_share_pct": 5.476421880677994
+      },
+      {
+        "feature": "Horizontal_Distance_To_Hydrology",
+        "rf_imp_base": 0.05490832699661549,
+        "rf_share_pct": 7.264004328243812,
+        "lr_abs_coef_base": 0.4182725347966044,
+        "lr_share_pct": 4.892033213120167
+      },
+      {
+        "feature": "Vertical_Distance_To_Hydrology",
+        "rf_imp_base": 0.04286024186755844,
+        "rf_share_pct": 5.670123266635163,
+        "lr_abs_coef_base": 0.24633617000272098,
+        "lr_share_pct": 2.881099343116396
+      },
+      {
+        "feature": "Hillshade_Noon",
+        "rf_imp_base": 0.035014927384096416,
+        "rf_share_pct": 4.632240645155643,
+        "lr_abs_coef_base": 0.768756360704452,
+        "lr_share_pct": 8.991223034025749
+      },
+      {
+        "feature": "Aspect",
+        "rf_imp_base": 0.031366259666687143,
+        "rf_share_pct": 4.149546315510193,
+        "lr_abs_coef_base": 0.11987107181965993,
+        "lr_share_pct": 1.4019884545353845
+      },
+      {
+        "feature": "Hillshade_9am",
+        "rf_imp_base": 0.027587603564480596,
+        "rf_share_pct": 3.649655392170549,
+        "lr_abs_coef_base": 0.9575144760370977,
+        "lr_share_pct": 11.19890078628912
+      },
+      {
+        "feature": "Hillshade_3pm",
+        "rf_imp_base": 0.0232531178303242,
+        "rf_share_pct": 3.0762319269907796,
+        "lr_abs_coef_base": 1.2354323465571593,
+        "lr_share_pct": 14.449373480521608
+      },
+      {
+        "feature": "Slope",
+        "rf_imp_base": 0.023052940848373532,
+        "rf_share_pct": 3.0497498514506884,
+        "lr_abs_coef_base": 0.20399055713102263,
+        "lr_share_pct": 2.385833392415109
+      }
+    ],
+    "mlp_note": "interpret=None (PySpark MultilayerPerceptronClassifier tidak mengekspos bobot fitur yang mudah diinterpretasikan per fitur)"
+  },
+  "calibration_curves": [
+    {
+      "model": "lr",
+      "model_label": "Logistic Regression",
+      "frac": 0.05,
+      "n_train": 23244,
+      "n_val": 92961,
+      "fit_seconds": 6.289,
+      "val_macro_f1": 0.440308,
+      "val_accuracy": 0.710922,
+      "val_balanced_accuracy": 0.433695
+    },
+    {
+      "model": "lr",
+      "model_label": "Logistic Regression",
+      "frac": 0.2,
+      "n_train": 92965,
+      "n_val": 92961,
+      "fit_seconds": 7.061,
+      "val_macro_f1": 0.43736,
+      "val_accuracy": 0.713202,
+      "val_balanced_accuracy": 0.430713
+    },
+    {
+      "model": "lr",
+      "model_label": "Logistic Regression",
+      "frac": 0.5,
+      "n_train": 232409,
+      "n_val": 92961,
+      "fit_seconds": 11.19,
+      "val_macro_f1": 0.44169,
+      "val_accuracy": 0.713611,
+      "val_balanced_accuracy": 0.434034
+    },
+    {
+      "model": "lr",
+      "model_label": "Logistic Regression",
+      "frac": 0.8,
+      "n_train": 371854,
+      "n_val": 92961,
+      "fit_seconds": 14.492,
+      "val_macro_f1": 0.436955,
+      "val_accuracy": 0.713622,
+      "val_balanced_accuracy": 0.430944
+    },
+    {
+      "model": "mlp",
+      "model_label": "Multilayer Perceptron",
+      "frac": 0.05,
+      "n_train": 23244,
+      "n_val": 92961,
+      "fit_seconds": 48.274,
+      "val_macro_f1": 0.58602,
+      "val_accuracy": 0.756081,
+      "val_balanced_accuracy": 0.563026
+    },
+    {
+      "model": "mlp",
+      "model_label": "Multilayer Perceptron",
+      "frac": 0.2,
+      "n_train": 92965,
+      "n_val": 92961,
+      "fit_seconds": 139.51,
+      "val_macro_f1": 0.60867,
+      "val_accuracy": 0.764826,
+      "val_balanced_accuracy": 0.58208
+    },
+    {
+      "model": "mlp",
+      "model_label": "Multilayer Perceptron",
+      "frac": 0.5,
+      "n_train": 232409,
+      "n_val": 92961,
+      "fit_seconds": 295.535,
+      "val_macro_f1": 0.612171,
+      "val_accuracy": 0.768484,
+      "val_balanced_accuracy": 0.582053
+    },
+    {
+      "model": "mlp",
+      "model_label": "Multilayer Perceptron",
+      "frac": 0.8,
+      "n_train": 371854,
+      "n_val": 92961,
+      "fit_seconds": 397.31,
+      "val_macro_f1": 0.60965,
+      "val_accuracy": 0.762836,
+      "val_balanced_accuracy": 0.57663
+    },
+    {
+      "model": "rf",
+      "model_label": "Random Forest",
+      "frac": 0.05,
+      "n_train": 23244,
+      "n_val": 92961,
+      "fit_seconds": 19.952,
+      "val_macro_f1": 0.602853,
+      "val_accuracy": 0.781371,
+      "val_balanced_accuracy": 0.553519
+    },
+    {
+      "model": "rf",
+      "model_label": "Random Forest",
+      "frac": 0.2,
+      "n_train": 92965,
+      "n_val": 92961,
+      "fit_seconds": 35.455,
+      "val_macro_f1": 0.631329,
+      "val_accuracy": 0.78662,
+      "val_balanced_accuracy": 0.580447
+    },
+    {
+      "model": "rf",
+      "model_label": "Random Forest",
+      "frac": 0.5,
+      "n_train": 232409,
+      "n_val": 92961,
+      "fit_seconds": 68.55,
+      "val_macro_f1": 0.658866,
+      "val_accuracy": 0.792849,
+      "val_balanced_accuracy": 0.605276
+    },
+    {
+      "model": "rf",
+      "model_label": "Random Forest",
+      "frac": 0.8,
+      "n_train": 371854,
+      "n_val": 92961,
+      "fit_seconds": 96.809,
+      "val_macro_f1": 0.670877,
+      "val_accuracy": 0.79472,
+      "val_balanced_accuracy": 0.618597
+    }
+  ],
+  "corner_tests": [
+    {
+      "model": "LR",
+      "name": "l2_0.01_iter100",
+      "fit_seconds": 6.742,
+      "val_macro_f1": 0.43736,
+      "params": "{\"elasticNetParam\": 0.0, \"maxIter\": 100, \"regParam\": 0.01}"
+    },
+    {
+      "model": "LR",
+      "name": "l1_0.01_iter100",
+      "fit_seconds": 6.768,
+      "val_macro_f1": 0.350305,
+      "params": "{\"elasticNetParam\": 1.0, \"maxIter\": 100, \"regParam\": 0.01}"
+    },
+    {
+      "model": "LR",
+      "name": "unreg_0.0_iter100",
+      "fit_seconds": 6.611,
+      "val_macro_f1": 0.525936,
+      "params": "{\"elasticNetParam\": 0.0, \"maxIter\": 100, \"regParam\": 0.0}"
+    },
+    {
+      "model": "LR",
+      "name": "unreg_0.0_iter300",
+      "fit_seconds": 17.13,
+      "val_macro_f1": 0.53388,
+      "params": "{\"elasticNetParam\": 0.0, \"maxIter\": 300, \"regParam\": 0.0}"
+    },
+    {
+      "model": "MLP",
+      "name": "small_h64",
+      "fit_seconds": 134.14,
+      "val_macro_f1": 0.608328,
+      "params": "{\"blockSize\": 128, \"layers\": [54, 64, 7], \"maxIter\": 100, \"solver\": \"l-bfgs\", \"stepSize\": 0.03}"
+    },
+    {
+      "model": "MLP",
+      "name": "big_h128_h64",
+      "fit_seconds": 736.013,
+      "val_macro_f1": 0.63892,
+      "params": "{\"blockSize\": 128, \"layers\": [54, 128, 64, 7], \"maxIter\": 200, \"solver\": \"l-bfgs\", \"stepSize\": 0.03}"
+    },
+    {
+      "model": "RF",
+      "name": "t50_d15_b64",
+      "fit_seconds": 35.818,
+      "val_macro_f1": 0.631329,
+      "params": "{\"featureSubsetStrategy\": \"sqrt\", \"maxBins\": 64, \"maxDepth\": 15, \"numTrees\": 50}"
+    },
+    {
+      "model": "RF",
+      "name": "t100_d20_b64",
+      "fit_seconds": 164.355,
+      "val_macro_f1": 0.704518,
+      "params": "{\"featureSubsetStrategy\": \"sqrt\", \"maxBins\": 64, \"maxDepth\": 20, \"numTrees\": 100}"
+    },
+    {
+      "model": "RF",
+      "name": "t100_d25_b64",
+      "fit_seconds": 303.051,
+      "val_macro_f1": 0.735329,
+      "params": "{\"featureSubsetStrategy\": \"sqrt\", \"maxBins\": 64, \"maxDepth\": 25, \"numTrees\": 100}"
+    }
+  ],
+  "artifacts": [
+    {
+      "file": "figures/01_overall_metrics_comparison.png",
+      "bytes": 83560
+    },
+    {
+      "file": "figures/02_per_class_f1_heatmap.png",
+      "bytes": 158214
+    },
+    {
+      "file": "figures/03_confusion_matrices_all.png",
+      "bytes": 316935
+    },
+    {
+      "file": "figures/04_overfitting_gap.png",
+      "bytes": 106769
+    },
+    {
+      "file": "figures/05_feature_interpretation_rf_vs_lr.png",
+      "bytes": 151875
+    },
+    {
+      "file": "figures/06_learning_and_scaling_curves.png",
+      "bytes": 143058
+    },
+    {
+      "file": "comparison_overall.csv",
+      "bytes": 2072
+    },
+    {
+      "file": "comparison_per_class_f1.csv",
+      "bytes": 1024
+    },
+    {
+      "file": "comparison_tuning.csv",
+      "bytes": 838
+    },
+    {
+      "file": "top_confused_pairs.csv",
+      "bytes": 4607
+    }
+  ]
+}

@@ -110,5 +110,8 @@ Tabel perbandingan tiga model, F1 per kelas, confusion matrix, hyperparameter te
 
 ## 13. Masih terbuka
 
-- Grid hyperparameter final LR sudah dikunci berdasarkan hasil kalibrasi Kaggle: 100% data train, 3-fold CV stratified, `maxIter=300`, 13 kandidat (`regParam=0.0` plus `{0.00001, 0.0001, 0.001, 0.01}` x `{0.0, 0.5, 1.0}`). Grid final RF dan MLP masih menunggu angka kalibrasi masing-masing di Kaggle.
-- Penyusunan laporan `.docx`, slide presentasi 8 menit, dan `README.md` final setelah hasil ketiga model terkumpul (NIM anggota hanya dimasukkan ke file laporan lokal, tidak ke repo publik).
+- Konfigurasi final dan hasil Kaggle CPU ketiga model sudah selesai dan tervalidasi:
+  - LR: 100% train, 3-fold CV stratified, `maxIter=300`, 13/13 kandidat (`best: regParam=0.0, elasticNetParam=0.0, maxIter=300`).
+  - RF: subsample 20%, 3-fold CV stratified, grid prioritas 12 kandidat (4/12 selesai sebelum pagar waktu 60 menit; `best: numTrees=100, maxDepth=20, maxBins=64, featureSubsetStrategy="onethird"`).
+  - MLP: subsample 10%, 3-fold CV stratified, grid prioritas 4 kandidat (2/4 selesai sebelum pagar waktu 60 menit; `best: layers=[54, 128, 64, 7], maxIter=200, solver="l-bfgs", blockSize=128`, dengan `partial_resampling` pada train untuk kondisi `imbalance`).
+- Penyusunan `README.md` portofolio final (tanpa NIM), laporan akademik `.docx` lokal (NIM hanya dicantumkan di laporan lokal), slide presentasi 8 menit, dan paket `.zip` pengumpulan LMS.
