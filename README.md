@@ -9,7 +9,7 @@
 ![Runtime](https://img.shields.io/badge/Runtime-Kaggle%20CPU%20(4%20Cores%2C%2030%20GB)-20BEFF?logo=kaggle&logoColor=white)
 ![Dataset](https://img.shields.io/badge/Dataset-UCI%20Covertype%20(581%2C012%20rows)-4B5563)
 ![Validation](https://img.shields.io/badge/Validation-Stratified%203--Fold%20CV-16A34A)
-![CI](https://github.com/xenoo-droid/Final-Project_IPSD/actions/workflows/ci.yml/badge.svg)
+![CI](https://github.com/xenoo-droid/pyspark_ml_pipeline_uci_benchmark/actions/workflows/ci.yml/badge.svg)
 ![License](https://img.shields.io/badge/License-MIT-0F766E)
 
 | Best Configuration | Test Macro F1 | Test Accuracy | Test Weighted F1 | Test Balanced Accuracy | Final Fit Time |
